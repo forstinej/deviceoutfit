@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PC Power Cord Finder | DeviceOutfit</title>
+  <meta name="description" content="Find replacement desktop PC power cords and cables.">
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      color: #202b3c;
+    }
+
+    header {
+      background: #14243a;
+      color: white;
+      padding: 24px 7%;
+    }
+
+    header h1 { margin: 0; font-size: 30px; }
+    header p { margin: 6px 0 0; color: #cbd5e1; }
+
+    nav {
+      background: #203954;
+      padding: 14px 7%;
+    }
+
+    nav a { color: white; text-decoration: none; }
+
+    main {
+      max-width: 760px;
+      margin: 45px auto;
+      padding: 0 20px;
+    }
+
+    .finder-box {
+      background: white;
+      padding: 35px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,.06);
+    }
+
+    h2 { margin-top: 0; }
+
+    label {
+      display: block;
+      margin: 22px 0 8px;
+      font-weight: bold;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 16px;
+      background: white;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 25px;
+      padding: 15px;
+      background: #1769aa;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover { background: #125587; }
+
+    .note {
+      margin-top: 25px;
+      padding: 15px;
+      background: #eef4fa;
+      border-left: 4px solid #1769aa;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .back {
+      display: inline-block;
+      margin-top: 25px;
+      color: #1769aa;
+    }
+
+    footer {
+      margin-top: 60px;
+      padding: 30px 20px;
+      text-align: center;
+      background: #14243a;
+      color: #cbd5e1;
+    }
+
+    @media (max-width: 600px) {
+      .finder-box { padding: 24px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>DeviceOutfit</h1>
+  <p>Dress Your Device Right.</p>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+</nav>
+
+<main>
+  <section class="finder-box">
+    <h2>PC Power Cord Finder</h2>
+    <p>Find a replacement power cord for your desktop computer.</p>
+
+    <form id="cordForm">
+      <label for="connection">Power Supply Connection</label>
+      <select id="connection" required>
+        <option value="">Select connection type</option>
+        <option value="IEC C13 power cord">Standard IEC C13 (computer power cord)</option>
+        <option value="IEC C5 power cord">IEC C5 (cloverleaf)</option>
+        <option value="IEC C7 power cord">IEC C7 (figure-eight)</option>
+        <option value="Other computer power cord">Other / Not sure</option>
+      </select>
+
+      <label for="brand">Computer or Power Supply Brand (Optional)</label>
+      <input
+        type="text"
+        id="brand"
+        placeholder="Example: Dell, HP, Corsair"
+      >
+
+      <label for="model">Computer or Power Supply Model (Optional)</label>
+      <input
+        type="text"
+        id="model"
+        placeholder="Enter model number if known"
+      >
+
+      <button type="submit">Find My Power Cord</button>
+    </form>
+
+    <div class="note">
+      <strong>Important:</strong> Check the power inlet on your computer
+      or power supply before ordering. Desktop PCs commonly use an
+      IEC C13 cord, but some equipment uses other connections.
+      Verify the required cord type and electrical rating before purchase.
+    </div>
+  </section>
+
+  <a class="back" href="index.html">← Back to DeviceOutfit Home</a>
+</main>
+
+<footer>
+  <p>DeviceOutfit — Dress Your Device Right.</p>
+  <p>Find the right parts for your devices.</p>
+</footer>
+
+<script>
+  document.getElementById("cordForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const connection = document.getElementById("connection").value;
+    const brand = document.getElementById("brand").value.trim();
+    const model = document.getElementById("model").value.trim();
+
+    if (!connection) {
+      alert("Please select a power cord connection type.");
+      return;
+    }
+
+    const searchTerms = [brand, model, connection].filter(Boolean).join(" ");
+    const amazonURL = "https://www.amazon.com/s?k=" + encodeURIComponent(searchTerms);
+
+    window.open(amazonURL, "_blank", "noopener,noreferrer");
+  });
+</script>
+
+</body>
+</html>
