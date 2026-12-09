@@ -1,1 +1,11 @@
 
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "deviceoutfit",
+  "compatibility_date": "2026-12-09",
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS"
+  }
+}
+
