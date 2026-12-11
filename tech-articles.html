@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech Articles | DeviceOutfit</title>
+  <meta name="description" content="Helpful technology articles, repair guides, and tips for phones, tablets, laptops, and computers.">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #202b3c;
+      background: #f5f7fa;
+    }
+
+    header {
+      background: #14243a;
+      color: white;
+      padding: 24px 7%;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    header img { width: 110px; height: auto; }
+    header h1 { margin: 0; font-size: 30px; }
+    header p { margin: 6px 0 0; color: #cbd5e1; }
+
+    nav {
+      background: #203954;
+      padding: 14px 7%;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    nav a { color: white; text-decoration: none; font-size: 14px; }
+
+    .hero {
+      text-align: center;
+      padding: 45px 20px;
+      background: #e7eef6;
+    }
+
+    .hero h2 { margin: 0 0 12px; font-size: 32px; }
+    .hero p { color: #526174; font-size: 17px; }
+
+    main {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .section-title { text-align: center; margin-bottom: 25px; }
+
+    .articles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .article-card {
+      background: white;
+      border: 1px solid #e0e6ed;
+      border-radius: 10px;
+      padding: 24px;
+      text-align: left;
+      cursor: pointer;
+      color: #202b3c;
+      box-shadow: 0 3px 10px rgba(0,0,0,.04);
+      font-family: Arial, sans-serif;
+      width: 100%;
+    }
+
+    .article-card:hover {
+      border-color: #1769aa;
+      transform: translateY(-2px);
+    }
+
+    .article-card h3 {
+      margin-top: 0;
+      color: #1769aa;
+      font-size: 19px;
+    }
+
+    .article-card p {
+      color: #64748b;
+      line-height: 1.5;
+    }
+
+    .read-more {
+      color: #1769aa;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    #article-view {
+      display: none;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      border: 1px solid #e0e6ed;
+      line-height: 1.7;
+    }
+
+    #article-view h2 { color: #1769aa; }
+    #article-view h3 { margin-top: 25px; }
+
+    .back-button {
+      background: #203954;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+
+    .back-button:hover { background: #1769aa; }
+
+    .finder-link {
+      display: inline-block;
+      background: #1769aa;
+      color: white;
+      text-decoration: none;
+      padding: 12px 18px;
+      border-radius: 6px;
+      margin-top: 12px;
+    }
+
+    footer {
+      margin-top: 60px;
+      padding: 30px 20px;
+      text-align: center;
+      background: #14243a;
+      color: #cbd5e1;
+    }
+
+    footer a { color: white; margin: 0 8px; }
+
+    @media (max-width: 600px) {
+      header img { width: 75px; }
+      header h1 { font-size: 24px; }
+      .hero h2 { font-size: 26px; }
+      #article-view { padding: 20px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <img src="deviceoutfitlogo.jpeg" alt="DeviceOutfit Logo">
+  <div>
+    <h1>DeviceOutfit</h1>
+    <p>Dress Your Device Right.</p>
+  </div>
+</header>
+
+<nav>
+  <a href="index.html#finders">Parts Finders</a>
+  <a href="tech-articles.html">Tech Articles</a>
+  <a href="parts-discovery.html">Parts Discovery Assistance</a>
+</nav>
+
+<section class="hero">
+  <h2>DeviceOutfit Tech Articles</h2>
+  <p>Helpful information, practical tips, and guides to help you understand your technology.</p>
+</section>
+
+<main>
+
+  <section id="article-list">
+    <div class="section-title">
+      <h2>Explore Our Articles</h2>
+      <p>Select an article below to start reading.</p>
+    </div>
+
+    <div class="articles">
+
+      <button class="article-card" onclick="openArticle(0)">
+        <h3>How to Find the Correct Replacement Battery for Your Phone</h3>
+        <p>Learn how to identify your phone model and find a compatible replacement battery.</p>
+        <span class="read-more">Read Article →</span>
+      </button>
+
+      <button class="article-card" onclick="openArticle(1)">
+        <h3>5 Signs Your Phone Battery Needs Replacing</h3>
+        <p>Understand common warning signs of a worn or failing phone battery.</p>
+        <span class="read-more">Read Article →</span>
+      </button>
+
+      <button class="article-card" onclick="openArticle(2)">
+        <h3>How to Find the Right Laptop Battery</h3>
+        <p>Learn where to locate your laptop model and battery identification numbers.</p>
+        <span class="read-more">Read Article →</span>
+      </button>
+
+      <button class="article-card" onclick="openArticle(3)">
+        <h3>What to Know Before Replacing a Laptop Screen</h3>
+        <p>Understand screen sizes, resolutions, connectors, and compatibility.</p>
+        <span class="read-more">Read Article →</span>
+      </button>
+
+      <button class="article-card" onclick="openArticle(4)">
+        <h3>Things to Consider Before Replacing a Tablet Battery</h3>
+        <p>Learn about battery compatibility, repair difficulty, and replacement considerations.</p>
+        <span class="read-more">Read Article →</span>
+      </button>
+
+      <button class="article-card" onclick="openArticle(5)">
+        <h3>How to Choose the Correct PC Power Cord</h3>
+        <p>Learn about common desktop power cords and what to check before purchasing.</p>
+        <span class="read-more">Read Article →</span>
+      </button>
+
+      <button class="article-card" onclick="openArticle(6)">
+        <h3>Why Is Your Phone Charging Slowly?</h3>
+        <p>Explore common causes of slow charging and ways to troubleshoot them.</p>
+        <span class="read-more">Read Article →</span>
+      </button>
+
+      <button class="article-card" onclick="openArticle(7)">
+        <h3>How to Keep Your Laptop Running Smoothly</h3>
+        <p>Simple maintenance habits that can help keep your laptop working properly.</p>
+        <span class="read-more">Read Article →</span>
+      </button>
+
+      <button class="article-card" onclick="openArticle(8)">
+        <h3>How to Protect Your Phone Screen</h3>
+        <p>Learn about screen protectors, cases, and everyday screen protection.</p>
+        <span class="read-more">Read Article →</span>
+      </button>
+
+      <button class="article-card" onclick="openArticle(9)">
+        <h3>What to Check Before Buying Replacement Parts</h3>
+        <p>Important things to verify before ordering electronic replacement parts.</p>
+        <span class="read-more">Read Article →</span>
+      </button>
+
+    </div>
+  </section>
+
+  <section id="article-view">
+    <button class="back-button" onclick="showArticles()">← Back to Articles</button>
+    <div id="article-content"></div>
+  </section>
+
+</main>
+
+<footer>
+  <p>DeviceOutfit — Dress Your Device Right.</p>
+  <p>
+    <a href="index.html">Home</a> |
+    <a href="about.html">About Us</a> |
+    <a href="privacy-policy.html">Privacy Policy</a> |
+    <a href="terms-of-use.html">Terms of Use</a>
+  </p>
+  <p>Questions? Contact us:</p>
+  <p><a href="mailto:computercasefiles@gmail.com">computercasefiles@gmail.com</a></p>
+</footer>
+
+<script>
+const articles = [
+{
+title: "How to Find the Correct Replacement Battery for Your Phone",
+body: `
+<p>Finding the correct replacement battery for your phone starts with identifying the exact device model. Two phones from the same manufacturer may look similar but use different batteries.</p>
+<h3>1. Identify Your Phone Model</h3>
+<p>Check your phone's Settings section for its model information. On many Android phones, this can be found under About Phone. On an iPhone, look under Settings, General, and About.</p>
+<h3>2. Check the Battery Information</h3>
+<p>If the battery is removable, inspect its printed model number. If it is built in, consult reliable manufacturer documentation or a qualified repair professional. Do not open or puncture a swollen or damaged battery.</p>
+<h3>3. Verify Compatibility</h3>
+<p>Compare the replacement battery's model number and supported phone models with your exact device. Do not rely on appearance alone.</p>
+<h3>4. Choose a Reputable Seller</h3>
+<p>Look for clear compatibility information, seller details, warranty terms, and a reasonable return policy.</p>
+<p>Taking time to verify the model can help prevent purchasing the wrong battery.</p>
+<a class="finder-link" href="phone-battery.html">Visit Phone Battery Finder</a>
+`
+},
+{
+title: "5 Signs Your Phone Battery Needs Replacing",
+body: `
+<p>Phone batteries gradually lose capacity as they age. A phone that once lasted all day may eventually need frequent charging.</p>
+<h3>1. Shorter Battery Life</h3>
+<p>If your phone runs out of power much faster than it used to, battery wear may be a factor.</p>
+<h3>2. Unexpected Shutdowns</h3>
+<p>A worn battery may struggle to provide enough power, causing unexpected shutdowns.</p>
+<h3>3. Slow or Unusual Charging</h3>
+<p>Charging problems can be related to the battery, charging cable, adapter, charging port, or software.</p>
+<h3>4. Battery Health Warnings</h3>
+<p>Some phones provide battery health information or service recommendations in their settings.</p>
+<h3>5. Swelling</h3>
+<p>A swollen battery is a safety concern. Stop using and charging the device, do not press or puncture it, and arrange professional service.</p>
+<p>Not every battery problem means the battery needs replacement. Check the charger and charging port as well.</p>
+<a class="finder-link" href="phone-battery.html">Visit Phone Battery Finder</a>
+`
+},
+{
+title: "How to Find the Right Laptop Battery",
+body: `
+<p>Choosing a laptop battery requires more than matching the brand name. Different models within the same product family can use different batteries.</p>
+<h3>Find Your Laptop Model</h3>
+<p>Look at the label on the bottom of the laptop or check the system information in your operating system. Record the complete model number.</p>
+<h3>Check the Battery Part Number</h3>
+<p>If the battery is removable and safe to access, look for its part number. For built-in batteries, use manufacturer service documentation rather than opening the computer without the proper skills.</p>
+<h3>Compare Specifications</h3>
+<p>Verify the part number, voltage, connector, physical fit, and compatibility listing.</p>
+<h3>Buy Carefully</h3>
+<p>Choose a reputable seller that provides clear compatibility information and a return policy.</p>
+<a class="finder-link" href="laptop-battery.html">Visit Laptop Battery Finder</a>
+`
+},
+{
+title: "What to Know Before Replacing a Laptop Screen",
+body: `
+<p>A replacement laptop screen must match the computer's specifications. A screen that has the correct physical size may still be incompatible.</p>
+<h3>Identify the Laptop</h3>
+<p>Record the exact laptop model and product number.</p>
+<h3>Check Screen Specifications</h3>
+<p>Important details include screen size, resolution, connector type, connector position, and mounting style.</p>
+<h3>Understand Display Types</h3>
+<p>Some laptops use different panel technologies or refresh rates. Check the original screen specifications before ordering.</p>
+<h3>Consider Professional Installation</h3>
+<p>Screen replacement can involve delicate cables and fragile components. If you are unfamiliar with laptop repairs, consider professional assistance.</p>
+<a class="finder-link" href="laptop-screen.html">Visit Laptop Screen Finder</a>
+`
+},
+{
+title: "Things to Consider Before Replacing a Tablet Battery",
+body: `
+<p>Tablet battery replacement can be more involved than replacing a battery in an older phone with a removable battery.</p>
+<h3>Identify the Exact Tablet</h3>
+<p>Check the model number in the device settings or on the manufacturer's product label.</p>
+<h3>Check Battery Compatibility</h3>
+<p>Confirm the battery part number and supported tablet models before purchasing.</p>
+<h3>Consider the Repair Process</h3>
+<p>Many tablets use adhesive to secure the display and battery. Opening the device can damage the screen or internal components.</p>
+<h3>Think About Safety</h3>
+<p>Never bend, puncture, or force a battery out of a device. A swollen or damaged battery should be handled by a qualified repair professional.</p>
+<a class="finder-link" href="tablet-battery.html">Visit Tablet Battery Finder</a>
+`
+},
+{
+title: "How to Choose the Correct PC Power Cord",
+body: `
+<p>Desktop computers commonly use a detachable AC power cord, but it is important to verify the connection and electrical requirements before buying a replacement.</p>
+<h3>Check the Power Supply Connection</h3>
+<p>Many desktop power supplies use a standard IEC C13 cord, but do not assume every computer uses the same connection.</p>
+<h3>Check the Power Rating</h3>
+<p>Choose a cord with an appropriate current and voltage rating for your equipment and local electrical supply.</p>
+<h3>Inspect the Existing Cord</h3>
+<p>Look for damaged insulation, bent connectors, or signs of overheating. Stop using a damaged cord.</p>
+<h3>Buy from a Reputable Seller</h3>
+<p>Check product specifications and safety certifications before purchasing.</p>
+<a class="finder-link" href="pc-power-cord.html">Visit PC Power Cord Finder</a>
+`
+},
+{
+title: "Why Is Your Phone Charging Slowly?",
+body: `
+<p>Slow phone charging can have several causes. The battery is not always the problem.</p>
+<h3>Check Your Charging Adapter</h3>
+<p>Some adapters provide less power than others. Use a compatible charger that supports your phone's charging requirements.</p>
+<h3>Inspect the Cable</h3>
+<p>A damaged or low-quality cable may limit charging performance. Try a known-good compatible cable.</p>
+<h3>Check the Charging Port</h3>
+<p>Lint and debris can interfere with the connection. Avoid inserting metal objects or forcing anything into the port.</p>
+<h3>Consider Temperature</h3>
+<p>Phones may slow charging when they become too hot or too cold.</p>
+<h3>Check the Battery</h3>
+<p>If charging remains abnormal, the battery or charging hardware may need professional inspection.</p>
+`
+},
+{
+title: "How to Keep Your Laptop Running Smoothly",
+body: `
+<p>Regular maintenance can help keep a laptop dependable and reduce avoidable problems.</p>
+<h3>Keep Software Updated</h3>
+<p>Install operating system and security updates from trusted sources.</p>
+<h3>Manage Storage</h3>
+<p>Keep enough free storage space for normal system operation. Remove files and applications you no longer need.</p>
+<h3>Keep Vents Clear</h3>
+<p>Use your laptop on a firm surface and keep its cooling vents unobstructed.</p>
+<h3>Protect Your Files</h3>
+<p>Back up important documents and photos regularly.</p>
+<h3>Handle It Carefully</h3>
+<p>Avoid dropping the laptop, putting pressure on the display, or carrying it by the screen.</p>
+`
+},
+{
+title: "How to Protect Your Phone Screen",
+body: `
+<p>A phone screen can be expensive to replace. A few precautions can reduce the risk of accidental damage.</p>
+<h3>Use a Protective Case</h3>
+<p>A properly fitted case can help protect the phone's edges and corners during everyday use.</p>
+<h3>Consider a Screen Protector</h3>
+<p>Tempered glass and film protectors can help reduce scratches and some minor surface damage.</p>
+<h3>Avoid Loose Storage</h3>
+<p>Keep your phone away from keys, coins, and other objects that can scratch the display.</p>
+<h3>Clean It Properly</h3>
+<p>Use a soft microfiber cloth and follow the manufacturer's cleaning recommendations.</p>
+<p>Protective accessories reduce risk, but no case or screen protector can guarantee that a screen will not break.</p>
+<a class="finder-link" href="phone-screen.html">Visit Phone Screen Finder</a>
+`
+},
+{
+title: "What to Check Before Buying Replacement Parts",
+body: `
+<p>Ordering the wrong electronic replacement part can cost time and money. A few checks before purchasing can help you make a better decision.</p>
+<h3>1. Identify the Exact Device</h3>
+<p>Record the full model number, not just the brand name.</p>
+<h3>2. Find the Part Number</h3>
+<p>When available, compare the original part number with the replacement listing.</p>
+<h3>3. Read Compatibility Information</h3>
+<p>Check the supported device models and specifications carefully.</p>
+<h3>4. Review the Seller</h3>
+<p>Look for seller history, clear product descriptions, warranty details, and return policies.</p>
+<h3>5. Check the Condition</h3>
+<p>Understand whether the part is new, refurbished, used, or aftermarket.</p>
+<p>When uncertain, get compatibility confirmed before ordering.</p>
+<a class="finder-link" href="index.html#finders">Explore Parts Finders</a>
+`
+}
+];
+
+function openArticle(index) {
+  document.getElementById("article-list").style.display = "none";
+  document.getElementById("article-view").style.display = "block";
+
+  document.getElementById("article-content").innerHTML =
+    "<h2>" + articles[index].title + "</h2>" + articles[index].body;
+
+  window.scrollTo(0, 0);
+}
+
+function showArticles() {
+  document.getElementById("article-view").style.display = "none";
+  document.getElementById("article-list").style.display = "block";
+  window.scrollTo(0, 0);
+}
+</script>
+
+</body>
+</html>
