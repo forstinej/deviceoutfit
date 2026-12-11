@@ -1,6 +1,7 @@
 
 
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -410,15 +411,86 @@ const articles = [
 {
   title: "What to Know Before Replacing a Laptop Screen",
   body: `
-  <p>A replacement laptop screen must match the computer's specifications. A screen that has the correct physical size may still be incompatible.</p>
-  <h3>Identify the Laptop</h3>
-  <p>Record the exact laptop model and product number.</p>
-  <h3>Check Screen Specifications</h3>
-  <p>Important details include screen size, resolution, connector type, connector position, and mounting style.</p>
-  <h3>Understand Display Types</h3>
-  <p>Some laptops use different panel technologies or refresh rates. Check the original screen specifications before ordering.</p>
-  <h3>Consider Professional Installation</h3>
-  <p>Screen replacement can involve delicate cables and fragile components. If you are unfamiliar with laptop repairs, consider professional assistance.</p>
+  <p>Replacing a laptop screen is a common repair, but choosing the wrong display panel can turn a straightforward repair into an expensive mistake. Laptop screens are not universal components. Two screens can have the same physical size and still use different connectors, mounting systems, or display specifications.</p>
+
+  <h3>1. Identify the Exact Laptop Model</h3>
+  <p>Start by recording the complete laptop model and product number. On Windows, press Windows + R, type msinfo32, and press Enter. Look for System Manufacturer and System Model.</p>
+
+  <p>You can also check the manufacturer's label on the bottom of the laptop. Some manufacturers provide an online parts lookup using a product number or service tag.</p>
+
+  <p>The laptop model is a good starting point, but it does not always identify the exact screen installed. Manufacturers sometimes use different display panels within the same laptop model series.</p>
+
+  <h3>2. Find the Original Screen Part Number</h3>
+  <p>The most reliable way to identify a replacement display is to locate the part number on the original screen. This number is often printed on a label on the back of the LCD panel.</p>
+
+  <p>Accessing that label generally requires removing the display bezel and carefully disconnecting the panel. If you are not experienced with laptop screen repairs, consult the manufacturer's service manual or have a technician identify the panel.</p>
+
+  <p>Record the complete panel model number. Do not confuse the screen's part number with the laptop's serial number or model number.</p>
+
+  <h3>3. Verify Screen Size and Resolution</h3>
+  <p>Screen size is measured diagonally across the visible display area. Common laptop sizes include 13.3, 14, 15.6, and 17.3 inches.</p>
+
+  <p>Resolution is the number of pixels used to display an image. Common resolutions include:</p>
+
+  <ul>
+    <li><strong>HD:</strong> Often 1366 × 768 pixels.</li>
+    <li><strong>Full HD:</strong> 1920 × 1080 pixels.</li>
+    <li><strong>QHD:</strong> 2560 × 1440 pixels.</li>
+    <li><strong>4K UHD:</strong> 3840 × 2160 pixels.</li>
+  </ul>
+
+  <p>A replacement with a different resolution is not automatically compatible. Confirm that the laptop supports the proposed panel and that the display connection and other specifications match.</p>
+
+  <h3>4. Check the Display Connector</h3>
+  <p>The display connector is one of the most important compatibility details. Many newer laptops use eDP connections, while some older models use LVDS.</p>
+
+  <p>Even panels using the same connection technology may have different connector pin counts, cable arrangements, or connector positions. A panel that looks similar may not connect correctly to your laptop's display cable.</p>
+
+  <p>Never force a connector into place or assume that a similar-looking cable is compatible. Verify the connector specifications using the original panel number or manufacturer documentation.</p>
+
+  <h3>5. Understand Display Types and Features</h3>
+  <p>Laptop screens can differ in several ways beyond size and resolution. Check the original panel's specifications for:</p>
+
+  <ul>
+    <li><strong>Panel technology:</strong> Common types include IPS and TN. They can differ in viewing angles and color reproduction.</li>
+    <li><strong>Refresh rate:</strong> Standard panels often use 60 Hz, while some laptops support higher refresh rates.</li>
+    <li><strong>Touch support:</strong> A touchscreen assembly may require different components from a standard non-touch display.</li>
+    <li><strong>Finish:</strong> Screens may have a glossy or matte surface.</li>
+    <li><strong>Mounting style:</strong> Some panels use side mounting tabs, while others have different mounting arrangements.</li>
+    <li><strong>Thickness and dimensions:</strong> The replacement must fit properly within the laptop's display assembly.</li>
+  </ul>
+
+  <h3>6. Diagnose the Problem Before Ordering a Screen</h3>
+  <p>A black or distorted laptop display does not always mean the LCD panel has failed. The problem could involve the display cable, backlight, graphics hardware, or motherboard.</p>
+
+  <p>If possible, connect the laptop to an external monitor or television using a compatible display connection. If the external display works normally, the problem may be within the laptop's built-in display assembly. However, this test alone does not prove that the LCD panel is defective.</p>
+
+  <p>Look for other symptoms, such as flickering when the lid moves, vertical or horizontal lines, a dim image, or visible physical damage. These clues can help narrow down the problem.</p>
+
+  <h3>7. Consider Installation Difficulty</h3>
+  <p>Laptop screen replacement may require removing the bezel, loosening mounting screws, and carefully disconnecting the display cable. Some newer laptops use adhesive or integrated display assemblies that make repairs more involved.</p>
+
+  <p>Before working on the display, shut down the laptop, disconnect the AC adapter, and follow the manufacturer's service instructions for safely disconnecting the internal battery. Handle the display cable and connectors carefully, and avoid putting pressure on the LCD panel.</p>
+
+  <p>If you are unfamiliar with laptop display repairs, professional installation can help prevent damage to the screen, cable, bezel, or other internal components.</p>
+
+  <h3>Common Mistakes to Avoid</h3>
+  <ul>
+    <li>Ordering a screen based only on its diagonal size.</li>
+    <li>Assuming every screen listed for a laptop model is identical.</li>
+    <li>Ignoring the original LCD panel part number.</li>
+    <li>Overlooking connector type, pin count, or connector location.</li>
+    <li>Purchasing a touchscreen panel when the laptop requires a non-touch panel, or vice versa.</li>
+    <li>Replacing the screen before checking the display cable and other possible causes.</li>
+    <li>Forcing a display connector or mounting panel that does not fit correctly.</li>
+  </ul>
+
+  <h3>Repair Technician Tip</h3>
+  <p>Whenever possible, identify the original LCD panel by its manufacturer part number before ordering a replacement. Compare the complete specifications, including connector details and mounting style. This is more dependable than matching screens by appearance or laptop model alone.</p>
+
+  <h3>Final Recommendation</h3>
+  <p>Before purchasing a laptop screen, verify the exact panel number, size, resolution, connector, mounting arrangement, and display features. If the original panel cannot be identified confidently, get the compatibility confirmed before placing an order.</p>
+
   <a class="finder-link" href="laptop-screen.html">Visit Laptop Screen Finder</a>
   `
 },
@@ -541,6 +613,7 @@ function showArticles() {
 
 </body>
 </html>
+
 
 
 </body>
