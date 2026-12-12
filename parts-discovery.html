@@ -6,11 +6,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Parts Discovery Assistance | DeviceOutfit</title>
   <meta name="description" content="Get technical assistance through DeviceOutfit and JustAnswer.">
 
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -20,21 +23,33 @@
     }
 
     header {
-      background: #14243a;
+      background: linear-gradient(115deg, #0755c9, #087ee8, #13a3f5);
       color: white;
-      padding: 24px 7%;
+      padding: 35px 7%;
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 26px;
+      box-shadow: 0 3px 12px rgba(0, 65, 140, 0.18);
     }
 
     header img {
-      width: 110px;
+      width: 135px;
       height: auto;
     }
 
-    header h1 { margin: 0; font-size: 30px; }
-    header p { margin: 6px 0 0; color: #cbd5e1; }
+    header h1 {
+      margin: 0;
+      font-size: 42px;
+      font-weight: bold;
+      letter-spacing: .5px;
+    }
+
+    header p {
+      margin: 9px 0 0;
+      color: #e5f3ff;
+      font-size: 18px;
+      letter-spacing: 1px;
+    }
 
     nav {
       background: #203954;
@@ -50,14 +65,45 @@
       font-size: 14px;
     }
 
-    .hero {
-      text-align: center;
-      padding: 55px 20px;
-      background: #e7eef6;
+    nav a:hover {
+      color: #8ed0ff;
     }
 
-    .hero h2 { font-size: 36px; margin: 0 0 14px; }
-    .hero p { font-size: 18px; color: #526174; }
+    .hero {
+      text-align: center;
+      padding: 75px 20px;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(255,255,255,0.65), transparent 28%),
+        linear-gradient(135deg, #d9efff, #b9dcfa, #e8f5ff);
+      border-bottom: 1px solid #c5e1f8;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      border: 35px solid rgba(255,255,255,0.25);
+      top: -130px;
+      right: 8%;
+    }
+
+    .hero h2 {
+      font-size: 38px;
+      color: #123d68;
+      margin: 0 0 14px;
+      position: relative;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #405b76;
+      margin: 0;
+      position: relative;
+    }
 
     main {
       max-width: 1100px;
@@ -67,29 +113,48 @@
 
     .assistance {
       background: white;
-      border: 1px solid #e0e6ed;
-      border-radius: 10px;
-      padding: 30px;
+      border: 1px solid #dce7f1;
+      border-radius: 14px;
+      padding: 35px 30px;
       text-align: center;
-      box-shadow: 0 3px 10px rgba(0,0,0,.04);
+      box-shadow: 0 5px 18px rgba(24, 76, 125, 0.07);
     }
 
-    .assistance h2 { color: #1769aa; }
+    .assistance h2 {
+      color: #1769aa;
+      font-size: 27px;
+      margin-top: 0;
+    }
+
+    .assistance p {
+      line-height: 1.7;
+      color: #526174;
+    }
 
     .ad-container {
       max-width: 850px;
-      margin: 30px auto;
+      margin: 30px auto 15px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
 
     .ad-container a,
     .ad-container img {
       display: block;
-      width: 100%;
     }
 
     .ad-container img {
+      max-width: 100%;
       height: auto;
       border: 0;
+    }
+
+    .disclosure {
+      font-size: 13px;
+      color: #666;
+      text-align: center;
+      margin-top: 18px;
     }
 
     footer {
@@ -104,6 +169,49 @@
       color: white;
       margin: 0 8px;
     }
+
+    footer a:hover {
+      color: #8ed0ff;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 25px 5%;
+        gap: 16px;
+      }
+
+      header img {
+        width: 95px;
+      }
+
+      header h1 {
+        font-size: 30px;
+      }
+
+      header p {
+        font-size: 14px;
+      }
+
+      .hero {
+        padding: 60px 18px;
+      }
+
+      .hero h2 {
+        font-size: 28px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .assistance {
+        padding: 25px 18px;
+      }
+
+      nav {
+        gap: 14px;
+      }
+    }
   </style>
 </head>
 
@@ -111,6 +219,7 @@
 
   <header>
     <img src="see(2).webp" alt="DeviceOutfit Logo">
+
     <div>
       <h1>DeviceOutfit</h1>
       <p>Dress Your Device Right.</p>
@@ -118,10 +227,10 @@
   </header>
 
   <nav>
-  <a href="index.html#finders">Parts Finders</a>
-  <a href="tech-articles.html">Tech Articles</a>
-  <a href="parts-discovery.html">Parts Discovery Assistance</a>
-</nav>
+    <a href="index.html#finders">Parts Finders</a>
+    <a href="tech-articles.html">Tech Articles</a>
+    <a href="parts-discovery.html">Parts Discovery Assistance</a>
+  </nav>
 
   <section class="hero">
     <h2>Parts Discovery Assistance</h2>
@@ -130,6 +239,7 @@
 
   <main>
     <section class="assistance">
+
       <h2>Get Technical Assistance</h2>
 
       <p>
@@ -139,48 +249,62 @@
 
       <p>Click below to explore your assistance options.</p>
 
-    <!DOCTYPE html>
-<html>
-<head>
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' https:; script-src 'self'; style-src 'self' 'unsafe-inline';">
-</head>
-<body>
-            <a rel="sponsored"
-           href="https://justanswer.9pctbx.net/c/6412847/845605/9320" target="_top" id="845605">
-<img src="//a.impactradius-go.com/display-ad/9320-845605" border="0" alt="" width="300" height="250"/></a><img height="0" width="0" src="https://imp.pxf.io/i/6412847/845605/9320" style="position:absolute;visibility:hidden;" border="0" />
-</body>
-</html>
-      
-<p style="font-size:13px; color:#666; text-align:center; margin-top:15px;">
-  Disclosure: DeviceOutfit may earn a commission if you use this referral link, at no additional cost to you.
-</p>
+      <div class="ad-container">
 
+        <a
+          rel="sponsored"
+          href="https://justanswer.9pctbx.net/c/6412847/845605/9320"
+          target="_top"
+          id="845605">
 
-        <img height="0"
-             width="0"
-             src="https://imp.pxf.io/i/6412847/1174986/9320"
-             style="position:absolute;visibility:hidden;"
-             alt="">
+          <img
+            src="//a.impactradius-go.com/display-ad/9320-845605"
+            alt="Get technical assistance through JustAnswer"
+            width="300"
+            height="250">
+
+        </a>
+
+        <img
+          height="0"
+          width="0"
+          src="https://imp.pxf.io/i/6412847/845605/9320"
+          style="position:absolute;visibility:hidden;"
+          alt="">
+
       </div>
+
+      <p class="disclosure">
+        Disclosure: DeviceOutfit may earn a commission if you use this referral link, at no additional cost to you.
+      </p>
+
+      <img
+        height="0"
+        width="0"
+        src="https://imp.pxf.io/i/6412847/1174986/9320"
+        style="position:absolute;visibility:hidden;"
+        alt="">
+
     </section>
   </main>
 
-  
-<footer>
-  <p>DeviceOutfit — Dress Your Device Right.</p>
-  <p>
-    <a href="about.html">About Us</a> |
-    <a href="privacy-policy.html">Privacy Policy</a> |
-    <a href="terms-of-use.html">Terms of Use</a>
-  </p>
-  <p>Questions? Contact us:</p>
-  <p>
-    <a href="mailto:computercasefiles@gmail.com">
-      computercasefiles@gmail.com
-    </a>
-  </p>
-</footer>
+  <footer>
+    <p>DeviceOutfit — Dress Your Device Right.</p>
 
+    <p>
+      <a href="about.html">About Us</a> |
+      <a href="privacy-policy.html">Privacy Policy</a> |
+      <a href="terms-of-use.html">Terms of Use</a>
+    </p>
+
+    <p>Questions? Contact us:</p>
+
+    <p>
+      <a href="mailto:computercasefiles@gmail.com">
+        computercasefiles@gmail.com
+      </a>
+    </p>
+  </footer>
 
 </body>
 </html>
