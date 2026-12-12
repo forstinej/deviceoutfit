@@ -1,1 +1,323 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monitor Connector Finder | DeviceOutfit</title>
+  <meta name="description" content="Find compatible monitor cables and adapters for your laptop or desktop computer.">
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      color: #202b3c;
+    }
+
+    header {
+      background: #14243a;
+      color: white;
+      padding: 24px 7%;
+    }
+
+    header h1 { margin: 0; font-size: 30px; }
+    header p { margin: 6px 0 0; color: #cbd5e1; }
+
+    .logo {
+      display: block;
+      max-width: 180px;
+      height: auto;
+      margin-bottom: 10px;
+    }
+
+    nav {
+      background: #203954;
+      padding: 14px 7%;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 45px auto;
+      padding: 0 20px;
+    }
+
+    .finder-box {
+      background: white;
+      padding: 35px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,.06);
+    }
+
+    h2 { margin-top: 0; }
+
+    label {
+      display: block;
+      margin: 22px 0 8px;
+      font-weight: bold;
+    }
+
+    select {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 16px;
+      background: white;
+    }
+
+    button, .amazon-button {
+      display: block;
+      width: 100%;
+      margin-top: 25px;
+      padding: 15px;
+      background: #1769aa;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    button:hover, .amazon-button:hover {
+      background: #125587;
+    }
+
+    .note {
+      margin-top: 25px;
+      padding: 15px;
+      background: #eef4fa;
+      border-left: 4px solid #1769aa;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    #result {
+      display: none;
+      margin-top: 25px;
+      padding: 22px;
+      background: #f0f7ff;
+      border: 1px solid #b7d4ef;
+      border-radius: 8px;
+      line-height: 1.6;
+    }
+
+    #result h3 { margin-top: 0; }
+
+    .back {
+      display: inline-block;
+      margin-top: 25px;
+      color: #1769aa;
+    }
+
+    footer {
+      margin-top: 60px;
+      padding: 30px 20px;
+      text-align: center;
+      background: #14243a;
+      color: #cbd5e1;
+    }
+
+    @media (max-width: 600px) {
+      .finder-box { padding: 24px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <img src="see(2).webp" alt="DeviceOutfit Logo" class="logo">
+  <h1>DeviceOutfit</h1>
+  <p>Dress Your Device Right.</p>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+</nav>
+
+<main>
+  <section class="finder-box">
+    <h2>Monitor Connector Finder</h2>
+    <p>Find the right cable or adapter to connect your computer to your monitor.</p>
+
+    <form id="connectorForm">
+
+      <label for="computer">Computer Video Output</label>
+      <select id="computer" required>
+        <option value="">Select computer connection</option>
+        <option value="HDMI">HDMI</option>
+        <option value="USB-C">USB-C</option>
+        <option value="DisplayPort">DisplayPort</option>
+        <option value="Mini DisplayPort">Mini DisplayPort</option>
+        <option value="VGA">VGA</option>
+        <option value="DVI">DVI</option>
+      </select>
+
+      <label for="monitor">Monitor Video Input</label>
+      <select id="monitor" required>
+        <option value="">Select monitor connection</option>
+        <option value="HDMI">HDMI</option>
+        <option value="USB-C">USB-C</option>
+        <option value="DisplayPort">DisplayPort</option>
+        <option value="Mini DisplayPort">Mini DisplayPort</option>
+        <option value="VGA">VGA</option>
+        <option value="DVI">DVI</option>
+      </select>
+
+      <button type="submit">Find Compatible Cable</button>
+    </form>
+
+    <div id="result" aria-live="polite"></div>
+
+    <div class="note">
+      <strong>Important:</strong> Not all connections work with a
+      simple cable. USB-C ports must support video output, and some
+      connector combinations require an active converter. Always
+      verify your computer's specifications before purchasing.
+    </div>
+  </section>
+
+  <a class="back" href="index.html">← Back to DeviceOutfit Home</a>
+</main>
+
+<footer>
+  <p>DeviceOutfit — Dress Your Device Right.</p>
+  <p>Find the right parts for your devices.</p>
+  <p>As an Amazon Associate I earn from qualifying purchases.</p>
+</footer>
+
+<script>
+  const form = document.getElementById("connectorForm");
+  const result = document.getElementById("result");
+
+  form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const computer = document.getElementById("computer").value;
+    const monitor = document.getElementById("monitor").value;
+
+    let product = "";
+    let explanation = "";
+
+    if (computer === monitor) {
+      product = computer + " cable";
+      explanation = "Both devices use the same connector. A compatible cable should work, provided both devices support the desired resolution and refresh rate.";
+    }
+
+    else if (computer === "USB-C" && monitor === "HDMI") {
+      product = "USB-C to HDMI adapter or cable";
+      explanation = "Your computer's USB-C port must support video output through DisplayPort Alt Mode or Thunderbolt.";
+    }
+
+    else if (computer === "HDMI" && monitor === "USB-C") {
+      product = "HDMI to USB-C monitor adapter";
+      explanation = "This connection may require a specialized active converter. A standard USB-C to HDMI cable generally will not work in reverse. Verify monitor power and converter compatibility.";
+    }
+
+    else if (computer === "HDMI" && monitor === "DisplayPort") {
+      product = "HDMI to DisplayPort active adapter";
+      explanation = "An active adapter is generally required for HDMI output to a DisplayPort monitor.";
+    }
+
+    else if (computer === "DisplayPort" && monitor === "HDMI") {
+      product = "DisplayPort to HDMI adapter";
+      explanation = "A compatible DisplayPort-to-HDMI adapter or cable is generally suitable. Check resolution and refresh-rate support.";
+    }
+
+    else if (computer === "Mini DisplayPort" && monitor === "HDMI") {
+      product = "Mini DisplayPort to HDMI adapter";
+      explanation = "A compatible Mini DisplayPort-to-HDMI adapter can connect these devices.";
+    }
+
+    else if (computer === "Mini DisplayPort" && monitor === "DisplayPort") {
+      product = "Mini DisplayPort to DisplayPort cable";
+      explanation = "A compatible Mini DisplayPort-to-DisplayPort cable can connect these devices.";
+    }
+
+    else if (computer === "DisplayPort" && monitor === "Mini DisplayPort") {
+      product = "DisplayPort to Mini DisplayPort cable";
+      explanation = "Check the cable's directional compatibility before purchasing.";
+    }
+
+    else if (computer === "VGA" && monitor === "HDMI") {
+      product = "VGA to HDMI active converter";
+      explanation = "VGA is analog and HDMI is digital. An active converter is required. Audio may need a separate connection.";
+    }
+
+    else if (computer === "HDMI" && monitor === "VGA") {
+      product = "HDMI to VGA active converter";
+      explanation = "An active HDMI-to-VGA converter is required because HDMI is digital and VGA is analog.";
+    }
+
+    else if (computer === "DVI" && monitor === "HDMI") {
+      product = "DVI to HDMI adapter or cable";
+      explanation = "A compatible DVI-to-HDMI connection generally supports video. Audio is not carried by standard DVI.";
+    }
+
+    else if (computer === "HDMI" && monitor === "DVI") {
+      product = "HDMI to DVI adapter or cable";
+      explanation = "A compatible HDMI-to-DVI connection generally supports video. Audio is not carried by standard DVI.";
+    }
+
+    else if (computer === "VGA" && monitor === "DisplayPort") {
+      product = "VGA to DisplayPort active converter";
+      explanation = "An active converter is needed to change analog VGA output into digital DisplayPort input.";
+    }
+
+    else if (computer === "DisplayPort" && monitor === "VGA") {
+      product = "DisplayPort to VGA active adapter";
+      explanation = "An active DisplayPort-to-VGA adapter is required.";
+    }
+
+    else if (computer === "DVI" && monitor === "VGA") {
+      product = "DVI to VGA adapter";
+      explanation = "This generally works with DVI-I or DVI-A output. DVI-D does not provide analog VGA video.";
+    }
+
+    else if (computer === "VGA" && monitor === "DVI") {
+      product = "VGA to DVI active converter";
+      explanation = "An active converter is required. Check that it supports VGA input and DVI output.";
+    }
+
+    else {
+      product = computer + " to " + monitor + " active converter";
+      explanation = "This combination may require a specialized active converter. Verify signal direction and device compatibility before purchasing.";
+    }
+
+    const searchTerms = product;
+    const amazonURL =
+      "https://www.amazon.com/s?k=" +
+      encodeURIComponent(searchTerms) +
+      "&tag=jta04-20";
+
+    result.style.display = "block";
+
+    result.innerHTML = `
+      <h3>Recommended Connection</h3>
+      <p><strong>${product}</strong></p>
+      <p>${explanation}</p>
+      <a class="amazon-button"
+         href="${amazonURL}"
+         target="_blank"
+         rel="noopener noreferrer">
+         Find on Amazon
+      </a>
+      <p><small>Check the product specifications and connection direction before ordering.</small></p>
+    `;
+    
+    result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+</script>
+
+</body>
+</html>
+
