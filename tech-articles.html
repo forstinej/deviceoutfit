@@ -105,7 +105,8 @@
       box-shadow: 0 8px 18px rgba(0,0,0,.10);
     }
 
-    .featured-art {
+    .featured-art,
+    .article-art {
       height: 135px;
       display: flex;
       align-items: center;
@@ -183,24 +184,37 @@
       background: white;
       border: 1px solid #e0e6ed;
       border-radius: 10px;
-      padding: 24px;
+      padding: 0;
+      overflow: hidden;
       text-align: left;
       cursor: pointer;
       color: #202b3c;
       box-shadow: 0 3px 10px rgba(0,0,0,.04);
       font-family: Arial, sans-serif;
       width: 100%;
+      transition: transform .2s, box-shadow .2s, border-color .2s;
     }
 
     .article-card:hover {
       border-color: #1769aa;
-      transform: translateY(-2px);
+      transform: translateY(-3px);
+      box-shadow: 0 7px 16px rgba(0,0,0,.08);
+    }
+
+    .article-art {
+      height: 110px;
+      font-size: 44px;
+    }
+
+    .article-card-content {
+      padding: 20px 24px 24px;
     }
 
     .article-card h3 {
-      margin-top: 0;
+      margin: 0 0 12px;
       color: #1769aa;
       font-size: 19px;
+      line-height: 1.4;
     }
 
     .article-card p {
@@ -364,69 +378,102 @@
     <div class="articles">
 
       <button class="article-card" onclick="openArticle(0)">
-        <h3>How to Find the Correct Replacement Battery for Your Phone</h3>
-        <p>Learn how to identify your phone model and find a compatible replacement battery.</p>
-        <span class="read-more">Read Article →</span>
+        <div class="article-art">🔋</div>
+        <div class="article-card-content">
+          <h3>How to Find the Correct Replacement Battery for Your Phone</h3>
+          <p>Learn how to identify your phone model and find a compatible replacement battery.</p>
+          <span class="read-more">Read Article →</span>
+        </div>
       </button>
 
       <button class="article-card" onclick="openArticle(1)">
-        <h3>5 Signs Your Phone Battery Needs Replacing</h3>
-        <p>Understand common warning signs of a worn or failing phone battery.</p>
-        <span class="read-more">Read Article →</span>
+        <div class="article-art">📱</div>
+        <div class="article-card-content">
+          <h3>5 Signs Your Phone Battery Needs Replacing</h3>
+          <p>Understand common warning signs of a worn or failing phone battery.</p>
+          <span class="read-more">Read Article →</span>
+        </div>
       </button>
 
       <button class="article-card" onclick="openArticle(2)">
-        <h3>How to Find the Right Laptop Battery</h3>
-        <p>Learn where to locate your laptop model and battery identification numbers.</p>
-        <span class="read-more">Read Article →</span>
+        <div class="article-art">💻</div>
+        <div class="article-card-content">
+          <h3>How to Find the Right Laptop Battery</h3>
+          <p>Learn where to locate your laptop model and battery identification numbers.</p>
+          <span class="read-more">Read Article →</span>
+        </div>
       </button>
 
       <button class="article-card" onclick="openArticle(3)">
-        <h3>What to Know Before Replacing a Laptop Screen</h3>
-        <p>Understand screen sizes, resolutions, connectors, and compatibility.</p>
-        <span class="read-more">Read Article →</span>
+        <div class="article-art">🖥️</div>
+        <div class="article-card-content">
+          <h3>What to Know Before Replacing a Laptop Screen</h3>
+          <p>Understand screen sizes, resolutions, connectors, and compatibility.</p>
+          <span class="read-more">Read Article →</span>
+        </div>
       </button>
 
       <button class="article-card" onclick="openArticle(4)">
-        <h3>Things to Consider Before Replacing a Tablet Battery</h3>
-        <p>Learn about battery compatibility, repair difficulty, and replacement considerations.</p>
-        <span class="read-more">Read Article →</span>
+        <div class="article-art">📲</div>
+        <div class="article-card-content">
+          <h3>Things to Consider Before Replacing a Tablet Battery</h3>
+          <p>Learn about battery compatibility, repair difficulty, and replacement considerations.</p>
+          <span class="read-more">Read Article →</span>
+        </div>
       </button>
 
       <button class="article-card" onclick="openArticle(5)">
-        <h3>How to Choose the Correct PC Power Cord</h3>
-        <p>Learn about common desktop power cords and what to check before purchasing.</p>
-        <span class="read-more">Read Article →</span>
+        <div class="article-art">🔌</div>
+        <div class="article-card-content">
+          <h3>How to Choose the Correct PC Power Cord</h3>
+          <p>Learn about common desktop power cords and what to check before purchasing.</p>
+          <span class="read-more">Read Article →</span>
+        </div>
       </button>
 
       <button class="article-card" onclick="openArticle(6)">
-        <h3>Why Is Your Phone Charging Slowly?</h3>
-        <p>Explore common causes of slow charging and ways to troubleshoot them.</p>
-        <span class="read-more">Read Article →</span>
+        <div class="article-art">⚡</div>
+        <div class="article-card-content">
+          <h3>Why Is Your Phone Charging Slowly?</h3>
+          <p>Explore common causes of slow charging and ways to troubleshoot them.</p>
+          <span class="read-more">Read Article →</span>
+        </div>
       </button>
 
       <button class="article-card" onclick="openArticle(7)">
-        <h3>How to Keep Your Laptop Running Smoothly</h3>
-        <p>Simple maintenance habits that can help keep your laptop working properly.</p>
-        <span class="read-more">Read Article →</span>
+        <div class="article-art">🛠️</div>
+        <div class="article-card-content">
+          <h3>How to Keep Your Laptop Running Smoothly</h3>
+          <p>Simple maintenance habits that can help keep your laptop working properly.</p>
+          <span class="read-more">Read Article →</span>
+        </div>
       </button>
 
       <button class="article-card" onclick="openArticle(8)">
-        <h3>How to Protect Your Phone Screen</h3>
-        <p>Learn about screen protectors, cases, and everyday screen protection.</p>
-        <span class="read-more">Read Article →</span>
+        <div class="article-art">🛡️</div>
+        <div class="article-card-content">
+          <h3>How to Protect Your Phone Screen</h3>
+          <p>Learn about screen protectors, cases, and everyday screen protection.</p>
+          <span class="read-more">Read Article →</span>
+        </div>
       </button>
 
       <button class="article-card" onclick="openArticle(9)">
-        <h3>What to Check Before Buying Replacement Parts</h3>
-        <p>Important things to verify before ordering electronic replacement parts.</p>
-        <span class="read-more">Read Article →</span>
+        <div class="article-art">🔧</div>
+        <div class="article-card-content">
+          <h3>What to Check Before Buying Replacement Parts</h3>
+          <p>Important things to verify before ordering electronic replacement parts.</p>
+          <span class="read-more">Read Article →</span>
+        </div>
       </button>
 
       <button class="article-card" onclick="openArticle(10)">
-        <h3>How to Identify Computer and Monitor Connections</h3>
-        <p>Learn to recognize HDMI, USB-C, DisplayPort, VGA, DVI, and Mini DisplayPort connections.</p>
-        <span class="read-more">Read Article →</span>
+        <div class="article-art">🔗</div>
+        <div class="article-card-content">
+          <h3>How to Identify Computer and Monitor Connections</h3>
+          <p>Learn to recognize HDMI, USB-C, DisplayPort, VGA, DVI, and Mini DisplayPort connections.</p>
+          <span class="read-more">Read Article →</span>
+        </div>
       </button>
 
     </div>
@@ -832,3 +879,5 @@ function showArticles() {
 
 </body>
 </html>
+
+
