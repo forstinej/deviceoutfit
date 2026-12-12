@@ -1,13 +1,18 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Monitor Connector Finder | DeviceOutfit</title>
   <meta name="description" content="Find compatible monitor cables and adapters for your laptop or desktop computer.">
+
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -17,59 +22,132 @@
     }
 
     header {
-      background: #14243a;
+      background: linear-gradient(115deg, #0755c9, #087ee8, #13a3f5);
       color: white;
-      padding: 24px 7%;
+      padding: 35px 7%;
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      box-shadow: 0 3px 12px rgba(0, 65, 140, 0.18);
     }
 
-    header h1 { margin: 0; font-size: 30px; }
-    header p { margin: 6px 0 0; color: #cbd5e1; }
-
-    .logo {
-      display: block;
-      max-width: 180px;
+    header .logo {
+      width: 135px;
       height: auto;
-      margin-bottom: 10px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 42px;
+      font-weight: bold;
+      letter-spacing: .5px;
+    }
+
+    header p {
+      margin: 9px 0 0;
+      color: #e5f3ff;
+      font-size: 18px;
+      letter-spacing: 1px;
     }
 
     nav {
       background: #203954;
       padding: 14px 7%;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
     }
 
     nav a {
       color: white;
       text-decoration: none;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: #8ed0ff;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 75px 20px;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(255,255,255,0.65), transparent 28%),
+        linear-gradient(135deg, #d9efff, #b9dcfa, #e8f5ff);
+      border-bottom: 1px solid #c5e1f8;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      border: 35px solid rgba(255,255,255,0.25);
+      top: -130px;
+      right: 8%;
+    }
+
+    .hero h2 {
+      font-size: 38px;
+      color: #123d68;
+      margin: 0 0 14px;
+      position: relative;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #405b76;
+      margin: 0;
+      position: relative;
     }
 
     main {
-      max-width: 760px;
-      margin: 45px auto;
+      max-width: 850px;
+      margin: 40px auto;
       padding: 0 20px;
     }
 
     .finder-box {
       background: white;
       padding: 35px;
-      border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(0,0,0,.06);
+      border-radius: 14px;
+      border: 1px solid #dce7f1;
+      box-shadow: 0 5px 18px rgba(24, 76, 125, 0.07);
     }
 
-    h2 { margin-top: 0; }
+    .finder-box > h2 {
+      color: #1769aa;
+      margin-top: 0;
+      font-size: 27px;
+    }
+
+    .finder-box > p {
+      color: #526174;
+      line-height: 1.7;
+    }
 
     label {
       display: block;
       margin: 22px 0 8px;
       font-weight: bold;
+      color: #203954;
     }
 
     select {
       width: 100%;
       padding: 14px;
       border: 1px solid #cbd5e1;
-      border-radius: 6px;
+      border-radius: 7px;
       font-size: 16px;
       background: white;
+    }
+
+    select:focus {
+      outline: 2px solid #8ecbff;
+      border-color: #1769aa;
     }
 
     button, .amazon-button {
@@ -80,12 +158,13 @@
       background: #1769aa;
       color: white;
       border: none;
-      border-radius: 6px;
+      border-radius: 7px;
       font-size: 17px;
       font-weight: bold;
       cursor: pointer;
       text-align: center;
       text-decoration: none;
+      transition: background .2s ease;
     }
 
     button:hover, .amazon-button:hover {
@@ -94,11 +173,13 @@
 
     .note {
       margin-top: 25px;
-      padding: 15px;
-      background: #eef4fa;
+      padding: 17px;
+      background: #edf6ff;
       border-left: 4px solid #1769aa;
-      line-height: 1.5;
+      border-radius: 5px;
+      line-height: 1.6;
       font-size: 14px;
+      color: #405b76;
     }
 
     #result {
@@ -107,16 +188,73 @@
       padding: 22px;
       background: #f0f7ff;
       border: 1px solid #b7d4ef;
-      border-radius: 8px;
+      border-radius: 10px;
       line-height: 1.6;
     }
 
-    #result h3 { margin-top: 0; }
+    #result h3 {
+      margin-top: 0;
+      color: #1769aa;
+    }
 
     .back {
       display: inline-block;
       margin-top: 25px;
       color: #1769aa;
+      text-decoration: none;
+    }
+
+    .back:hover {
+      text-decoration: underline;
+    }
+
+    .connector-guide {
+      margin: 25px 0;
+      padding: 22px;
+      background: linear-gradient(135deg, #edf7ff, #e1f0ff);
+      border: 1px solid #d2e6f8;
+      border-radius: 12px;
+    }
+
+    .connector-guide h2 {
+      color: #123d68;
+      margin: 0 0 8px;
+      font-size: 22px;
+    }
+
+    .connector-guide > p {
+      color: #526174;
+      line-height: 1.6;
+      margin-bottom: 0;
+    }
+
+    .connector-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .connector-card {
+      background: white;
+      border: 1px solid #d8e6f2;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      box-shadow: 0 2px 7px rgba(24, 76, 125, .04);
+    }
+
+    .connector-card svg {
+      width: 100%;
+      max-width: 100px;
+      height: 65px;
+      display: block;
+      margin: 0 auto 8px;
+    }
+
+    .connector-card strong {
+      color: #203954;
+      font-size: 14px;
     }
 
     footer {
@@ -127,135 +265,161 @@
       color: #cbd5e1;
     }
 
-    @media (max-width: 600px) {
-      .finder-box { padding: 24px 18px; }
+    footer a {
+      color: white;
+      margin: 0 8px;
     }
-    .connector-guide {
-  margin: 25px 0;
-  padding: 20px;
-  background: #f3f6fa;
-  border-radius: 12px;
-}
 
-.connector-guide h2 {
-  color: #14243a;
-  margin-bottom: 8px;
-}
+    footer a:hover {
+      color: #8ed0ff;
+    }
 
-.connector-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
-  margin-top: 20px;
-}
+    @media (max-width: 600px) {
+      header {
+        padding: 25px 5%;
+        gap: 16px;
+      }
 
-.connector-card {
-  background: white;
-  border: 1px solid #d8e0e9;
-  border-radius: 10px;
-  padding: 12px;
-  text-align: center;
-}
+      header .logo {
+        width: 95px;
+      }
 
-.connector-card svg {
-  width: 100%;
-  max-width: 100px;
-  height: 65px;
-  display: block;
-  margin: 0 auto 8px;
-}
+      header h1 {
+        font-size: 30px;
+      }
 
-.connector-card strong {
-  color: #203954;
-  font-size: 14px;
-}
+      header p {
+        font-size: 14px;
+      }
 
-@media (max-width: 600px) {
-  .connector-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
+      nav {
+        gap: 14px;
+      }
+
+      .hero {
+        padding: 60px 18px;
+      }
+
+      .hero h2 {
+        font-size: 28px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      main {
+        margin: 30px auto;
+      }
+
+      .finder-box {
+        padding: 24px 18px;
+      }
+
+      .connector-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .connector-guide {
+        padding: 16px;
+      }
+    }
   </style>
 </head>
+
 <body>
 
 <header>
   <img src="see(2).webp" alt="DeviceOutfit Logo" class="logo">
-  <h1>DeviceOutfit</h1>
-  <p>Dress Your Device Right.</p>
+  <div>
+    <h1>DeviceOutfit</h1>
+    <p>Dress Your Device Right.</p>
+  </div>
 </header>
 
 <nav>
-  <a href="index.html">Home</a>
+  <a href="index.html#finders">Parts Finders</a>
+  <a href="tech-articles.html">Tech Articles</a>
+  <a href="parts-discovery.html">Parts Discovery Assistance</a>
 </nav>
+
+<section class="hero">
+  <h2>Monitor Connector Finder</h2>
+  <p>Find the right cable or adapter to connect your computer to your monitor.</p>
+</section>
 
 <main>
   <section class="finder-box">
-    <h2>Monitor Connector Finder</h2>
-    <p>Find the right cable or adapter to connect your computer to your monitor.</p>
-<div class="connector-guide">
-  <h2>Identify Your Connector</h2>
-  <p>Compare these connector shapes before choosing your computer and monitor ports.</p>
 
-  <div class="connector-grid">
-    <div class="connector-card">
-      <svg viewBox="0 0 100 65" aria-label="HDMI connector">
-        <path d="M18 15 L82 15 L75 52 L25 52 Z" fill="#263c55" stroke="#d6a84b" stroke-width="3"/>
-        <path d="M25 22 H75" stroke="#d6a84b" stroke-width="3"/>
-      </svg>
-      <strong>HDMI</strong>
+    <h2>Find Your Monitor Connection</h2>
+    <p>Select the video connections on your computer and monitor to find a compatible cable or adapter.</p>
+
+    <div class="connector-guide">
+      <h2>Identify Your Connector</h2>
+      <p>Compare these connector shapes before choosing your computer and monitor ports.</p>
+
+      <div class="connector-grid">
+
+        <div class="connector-card">
+          <svg viewBox="0 0 100 65" aria-label="HDMI connector">
+            <path d="M18 15 L82 15 L75 52 L25 52 Z" fill="#263c55" stroke="#d6a84b" stroke-width="3"/>
+            <path d="M25 22 H75" stroke="#d6a84b" stroke-width="3"/>
+          </svg>
+          <strong>HDMI</strong>
+        </div>
+
+        <div class="connector-card">
+          <svg viewBox="0 0 100 65" aria-label="USB-C connector">
+            <rect x="20" y="19" width="60" height="28" rx="14" fill="#263c55" stroke="#d6a84b" stroke-width="3"/>
+            <rect x="34" y="27" width="32" height="12" rx="6" fill="#d6a84b"/>
+          </svg>
+          <strong>USB-C</strong>
+        </div>
+
+        <div class="connector-card">
+          <svg viewBox="0 0 100 65" aria-label="DisplayPort connector">
+            <path d="M22 14 H78 V43 L68 53 H22 Z" fill="#263c55" stroke="#d6a84b" stroke-width="3"/>
+            <path d="M30 23 H70" stroke="#d6a84b" stroke-width="3"/>
+          </svg>
+          <strong>DisplayPort</strong>
+        </div>
+
+        <div class="connector-card">
+          <svg viewBox="0 0 100 65" aria-label="VGA connector">
+            <path d="M18 12 H82 L72 54 H28 Z" fill="#263c55" stroke="#d6a84b" stroke-width="3"/>
+            <g fill="#d6a84b">
+              <circle cx="35" cy="25" r="3"/><circle cx="50" cy="25" r="3"/><circle cx="65" cy="25" r="3"/>
+              <circle cx="42" cy="34" r="3"/><circle cx="57" cy="34" r="3"/>
+              <circle cx="35" cy="43" r="3"/><circle cx="50" cy="43" r="3"/><circle cx="65" cy="43" r="3"/>
+            </g>
+          </svg>
+          <strong>VGA</strong>
+        </div>
+
+        <div class="connector-card">
+          <svg viewBox="0 0 100 65" aria-label="DVI connector">
+            <rect x="13" y="13" width="74" height="39" rx="4" fill="#263c55" stroke="#d6a84b" stroke-width="3"/>
+            <g fill="#d6a84b">
+              <circle cx="30" cy="25" r="3"/><circle cx="42" cy="25" r="3"/><circle cx="54" cy="25" r="3"/>
+              <circle cx="30" cy="35" r="3"/><circle cx="42" cy="35" r="3"/><circle cx="54" cy="35" r="3"/>
+              <circle cx="30" cy="45" r="3"/><circle cx="42" cy="45" r="3"/><circle cx="54" cy="45" r="3"/>
+            </g>
+            <rect x="67" y="22" width="5" height="22" fill="#d6a84b"/>
+          </svg>
+          <strong>DVI</strong>
+        </div>
+
+        <div class="connector-card">
+          <svg viewBox="0 0 100 65" aria-label="Mini DisplayPort connector">
+            <rect x="25" y="16" width="50" height="34" rx="5" fill="#263c55" stroke="#d6a84b" stroke-width="3"/>
+            <path d="M35 25 H65" stroke="#d6a84b" stroke-width="3"/>
+          </svg>
+          <strong>Mini DisplayPort</strong>
+        </div>
+
+      </div>
     </div>
 
-    <div class="connector-card">
-      <svg viewBox="0 0 100 65" aria-label="USB-C connector">
-        <rect x="20" y="19" width="60" height="28" rx="14" fill="#263c55" stroke="#d6a84b" stroke-width="3"/>
-        <rect x="34" y="27" width="32" height="12" rx="6" fill="#d6a84b"/>
-      </svg>
-      <strong>USB-C</strong>
-    </div>
-
-    <div class="connector-card">
-      <svg viewBox="0 0 100 65" aria-label="DisplayPort connector">
-        <path d="M22 14 H78 V43 L68 53 H22 Z" fill="#263c55" stroke="#d6a84b" stroke-width="3"/>
-        <path d="M30 23 H70" stroke="#d6a84b" stroke-width="3"/>
-      </svg>
-      <strong>DisplayPort</strong>
-    </div>
-
-    <div class="connector-card">
-      <svg viewBox="0 0 100 65" aria-label="VGA connector">
-        <path d="M18 12 H82 L72 54 H28 Z" fill="#263c55" stroke="#d6a84b" stroke-width="3"/>
-        <g fill="#d6a84b">
-          <circle cx="35" cy="25" r="3"/><circle cx="50" cy="25" r="3"/><circle cx="65" cy="25" r="3"/>
-          <circle cx="42" cy="34" r="3"/><circle cx="57" cy="34" r="3"/>
-          <circle cx="35" cy="43" r="3"/><circle cx="50" cy="43" r="3"/><circle cx="65" cy="43" r="3"/>
-        </g>
-      </svg>
-      <strong>VGA</strong>
-    </div>
-
-    <div class="connector-card">
-      <svg viewBox="0 0 100 65" aria-label="DVI connector">
-        <rect x="13" y="13" width="74" height="39" rx="4" fill="#263c55" stroke="#d6a84b" stroke-width="3"/>
-        <g fill="#d6a84b">
-          <circle cx="30" cy="25" r="3"/><circle cx="42" cy="25" r="3"/><circle cx="54" cy="25" r="3"/>
-          <circle cx="30" cy="35" r="3"/><circle cx="42" cy="35" r="3"/><circle cx="54" cy="35" r="3"/>
-          <circle cx="30" cy="45" r="3"/><circle cx="42" cy="45" r="3"/><circle cx="54" cy="45" r="3"/>
-        </g>
-        <rect x="67" y="22" width="5" height="22" fill="#d6a84b"/>
-      </svg>
-      <strong>DVI</strong>
-    </div>
-
-    <div class="connector-card">
-      <svg viewBox="0 0 100 65" aria-label="Mini DisplayPort connector">
-        <rect x="25" y="16" width="50" height="34" rx="5" fill="#263c55" stroke="#d6a84b" stroke-width="3"/>
-        <path d="M35 25 H65" stroke="#d6a84b" stroke-width="3"/>
-      </svg>
-      <strong>Mini DisplayPort</strong>
-    </div>
-  </div>
-</div>
     <form id="connectorForm">
 
       <label for="computer">Computer Video Output</label>
@@ -291,6 +455,7 @@
       connector combinations require an active converter. Always
       verify your computer's specifications before purchasing.
     </div>
+
   </section>
 
   <a class="back" href="index.html">← Back to DeviceOutfit Home</a>
@@ -400,10 +565,9 @@
       explanation = "This combination may require a specialized active converter. Verify signal direction and device compatibility before purchasing.";
     }
 
-    const searchTerms = product;
     const amazonURL =
       "https://www.amazon.com/s?k=" +
-      encodeURIComponent(searchTerms) +
+      encodeURIComponent(product) +
       "&tag=jta04-20";
 
     result.style.display = "block";
@@ -420,11 +584,10 @@
       </a>
       <p><small>Check the product specifications and connection direction before ordering.</small></p>
     `;
-    
+
     result.scrollIntoView({ behavior: "smooth", block: "nearest" });
   });
 </script>
 
 </body>
 </html>
-
