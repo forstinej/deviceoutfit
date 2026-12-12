@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -54,7 +55,99 @@
       padding: 0 20px;
     }
 
-    .section-title { text-align: center; margin-bottom: 25px; }
+    .section-title {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    /* FEATURED ARTICLES */
+
+    .featured-section {
+      margin-bottom: 50px;
+    }
+
+    .featured-heading {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .featured-heading h2 {
+      color: #14243a;
+      margin-bottom: 8px;
+    }
+
+    .featured-heading p {
+      color: #64748b;
+    }
+
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .featured-card {
+      background: white;
+      border: 1px solid #e0e6ed;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+      color: #202b3c;
+      font-family: Arial, sans-serif;
+      box-shadow: 0 4px 12px rgba(0,0,0,.06);
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .featured-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 18px rgba(0,0,0,.10);
+    }
+
+    .featured-art {
+      height: 135px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #14243a, #2874a6);
+      color: white;
+      font-size: 54px;
+    }
+
+    .featured-content {
+      padding: 20px;
+    }
+
+    .featured-label {
+      display: inline-block;
+      color: #1769aa;
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .featured-content h3 {
+      color: #1769aa;
+      font-size: 18px;
+      line-height: 1.4;
+      margin: 0 0 10px;
+    }
+
+    .featured-content p {
+      color: #64748b;
+      line-height: 1.5;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    .featured-read {
+      color: #1769aa;
+      font-weight: bold;
+      font-size: 14px;
+    }
 
     .article-search {
       width: 100%;
@@ -166,6 +259,16 @@
 
     footer a { color: white; margin: 0 8px; }
 
+    @media (max-width: 750px) {
+      .featured-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .featured-art {
+        height: 110px;
+      }
+    }
+
     @media (max-width: 600px) {
       header img { width: 75px; }
       header h1 { font-size: 24px; }
@@ -199,6 +302,51 @@
 <main>
 
   <section id="article-list">
+
+    <!-- FEATURED ARTICLES -->
+
+    <section class="featured-section">
+
+      <div class="featured-heading">
+        <h2>Featured Articles</h2>
+        <p>Explore some of our most useful technology guides.</p>
+      </div>
+
+      <div class="featured-grid">
+
+        <button class="featured-card" onclick="openArticle(0)">
+          <div class="featured-art">🔋</div>
+          <div class="featured-content">
+            <span class="featured-label">Phone Repair</span>
+            <h3>How to Find the Correct Replacement Battery for Your Phone</h3>
+            <p>Learn how to identify your phone model and find a compatible replacement battery.</p>
+            <span class="featured-read">Read Article →</span>
+          </div>
+        </button>
+
+        <button class="featured-card" onclick="openArticle(2)">
+          <div class="featured-art">💻</div>
+          <div class="featured-content">
+            <span class="featured-label">Laptop Repair</span>
+            <h3>How to Find the Right Laptop Battery</h3>
+            <p>Learn where to locate your laptop model and battery identification numbers.</p>
+            <span class="featured-read">Read Article →</span>
+          </div>
+        </button>
+
+        <button class="featured-card" onclick="openArticle(10)">
+          <div class="featured-art">🖥️</div>
+          <div class="featured-content">
+            <span class="featured-label">Computer Connections</span>
+            <h3>How to Identify Computer and Monitor Connections</h3>
+            <p>Learn to recognize HDMI, USB-C, DisplayPort, VGA, DVI, and other connections.</p>
+            <span class="featured-read">Read Article →</span>
+          </div>
+        </button>
+
+      </div>
+    </section>
+
     <div class="section-title">
       <h2>Explore Our Articles</h2>
       <p>Select an article below to start reading.</p>
