@@ -1,5 +1,6 @@
 
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,9 +11,7 @@
   <meta name="description" content="Find compatible monitor cables and adapters for your laptop or desktop computer.">
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -64,9 +63,7 @@
       font-size: 14px;
     }
 
-    nav a:hover {
-      color: #8ed0ff;
-    }
+    nav a:hover { color: #8ed0ff; }
 
     .hero {
       text-align: center;
@@ -197,17 +194,6 @@
       color: #1769aa;
     }
 
-    .back {
-      display: inline-block;
-      margin-top: 25px;
-      color: #1769aa;
-      text-decoration: none;
-    }
-
-    .back:hover {
-      text-decoration: underline;
-    }
-
     .connector-guide {
       margin: 25px 0;
       padding: 22px;
@@ -257,22 +243,64 @@
       font-size: 14px;
     }
 
+    .faq-section {
+      margin-top: 35px;
+      padding: 30px 35px;
+      background: white;
+      border: 1px solid #dce7f1;
+      border-radius: 14px;
+      box-shadow: 0 5px 18px rgba(20,70,120,.06);
+    }
+
+    .faq-section h2 {
+      margin-top: 0;
+      color: #123d68;
+    }
+
+    .faq-item {
+      padding: 18px 0;
+      border-bottom: 1px solid #e2eaf2;
+    }
+
+    .faq-item:last-child { border-bottom: none; }
+
+    .faq-item h3 {
+      margin: 0 0 9px;
+      color: #203954;
+      font-size: 17px;
+    }
+
+    .faq-item p {
+      margin: 0;
+      color: #405b76;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .back {
+      display: inline-block;
+      margin-top: 25px;
+      color: #1769aa;
+      text-decoration: none;
+    }
+
+    .back:hover { text-decoration: underline; }
+
     footer {
       margin-top: 60px;
       padding: 30px 20px;
       text-align: center;
       background: #14243a;
       color: #cbd5e1;
+      line-height: 1.6;
     }
 
     footer a {
-      color: white;
+      color: #8ed0ff;
       margin: 0 8px;
     }
 
-    footer a:hover {
-      color: #8ed0ff;
-    }
+    footer a:hover { color: white; }
 
     @media (max-width: 600px) {
       header {
@@ -280,49 +308,31 @@
         gap: 16px;
       }
 
-      header .logo {
-        width: 95px;
-      }
+      header .logo { width: 95px; }
 
-      header h1 {
-        font-size: 30px;
-      }
+      header h1 { font-size: 30px; }
 
-      header p {
-        font-size: 14px;
-      }
+      header p { font-size: 14px; }
 
-      nav {
-        gap: 14px;
-      }
+      nav { gap: 14px; }
 
-      .hero {
-        padding: 60px 18px;
-      }
+      .hero { padding: 60px 18px; }
 
-      .hero h2 {
-        font-size: 28px;
-      }
+      .hero h2 { font-size: 28px; }
 
-      .hero p {
-        font-size: 16px;
-      }
+      .hero p { font-size: 16px; }
 
-      main {
-        margin: 30px auto;
-      }
+      main { margin: 30px auto; }
 
-      .finder-box {
-        padding: 24px 18px;
-      }
+      .finder-box { padding: 24px 18px; }
 
       .connector-grid {
         grid-template-columns: repeat(2, 1fr);
       }
 
-      .connector-guide {
-        padding: 16px;
-      }
+      .connector-guide { padding: 16px; }
+
+      .faq-section { padding: 24px 18px; }
     }
   </style>
 </head>
@@ -458,12 +468,58 @@
 
   </section>
 
+  <section class="faq-section">
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+      <h3>1. How do I know which monitor cable I need?</h3>
+      <p>Check the video output on your computer and the video input on your monitor. Match the two connection types using the finder above. If they are different, you may need a compatible adapter or converter.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>2. What is the most common monitor connection?</h3>
+      <p>HDMI is widely used on modern computers, televisions, and monitors. DisplayPort is also common, especially on desktop computers and gaming monitors.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>3. What is the difference between HDMI and DisplayPort?</h3>
+      <p>Both transmit digital video and audio. DisplayPort is commonly used for computer monitors and may support high refresh rates and resolutions depending on its version. HDMI is widely used across computers, televisions, and entertainment devices.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>4. Can USB-C connect my laptop to a monitor?</h3>
+      <p>Yes, if the laptop's USB-C port supports video output through DisplayPort Alt Mode or Thunderbolt. Not every USB-C port supports video, so check your laptop specifications before purchasing an adapter or cable.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>5. Do I need an adapter to connect different monitor ports?</h3>
+      <p>Sometimes. Certain combinations work with a compatible cable, while others require an active converter. The direction of the signal matters, so make sure the adapter supports your computer's output and your monitor's input.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>6. Can I connect an HDMI computer to a DisplayPort monitor?</h3>
+      <p>Usually, yes, but this connection generally requires an active HDMI-to-DisplayPort adapter. A standard DisplayPort-to-HDMI adapter may not work in the reverse direction.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>7. Will a monitor adapter affect picture quality?</h3>
+      <p>A properly matched adapter should provide a clear picture. However, the adapter, cable, and devices must support the resolution and refresh rate you want. Lower-quality or incompatible adapters may limit performance.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>8. Why does my monitor say No Signal after connecting a cable?</h3>
+      <p>Check that the cable is securely connected, the monitor is set to the correct input, and the computer is using the intended display output. Also verify that the adapter supports the correct signal direction and that the computer's port supports video output.</p>
+    </div>
+
+  </section>
+
   <a class="back" href="index.html">← Back to DeviceOutfit Home</a>
 </main>
 
 <footer>
   <p>DeviceOutfit — Dress Your Device Right.</p>
   <p>Find the right parts for your devices.</p>
+  <p>Contact: <a href="mailto:computercasefiles@gmail.com">computercasefiles@gmail.com</a></p>
   <p>As an Amazon Associate I earn from qualifying purchases.</p>
 </footer>
 
@@ -591,3 +647,4 @@
 
 </body>
 </html>
+
