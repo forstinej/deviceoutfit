@@ -21,21 +21,33 @@
     }
 
     header {
-      background: #14243a;
+      background: linear-gradient(115deg, #0755c9, #087ee8, #13a3f5);
       color: white;
-      padding: 24px 7%;
+      padding: 35px 7%;
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 26px;
+      box-shadow: 0 4px 12px rgba(0, 48, 120, .22);
     }
 
     header img {
-      width: 110px;
+      width: 135px;
       height: auto;
     }
 
-    header h1 { margin: 0; font-size: 30px; }
-    header p { margin: 6px 0 0; color: #cbd5e1; }
+    header h1 {
+      margin: 0;
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: .5px;
+    }
+
+    header p {
+      margin: 9px 0 0;
+      color: #e5f3ff;
+      font-size: 18px;
+      letter-spacing: 1px;
+    }
 
     nav {
       background: #203954;
@@ -130,6 +142,25 @@
     footer a {
       color: white;
       margin: 0 8px;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 25px 5%;
+        gap: 16px;
+      }
+
+      header img {
+        width: 95px;
+      }
+
+      header h1 {
+        font-size: 30px;
+      }
+
+      header p {
+        font-size: 14px;
+      }
     }
   </style>
 </head>
@@ -253,5 +284,8 @@
 
 </body>
 </html>
+
+
+
 
 
