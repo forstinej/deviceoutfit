@@ -130,6 +130,51 @@
     @media (max-width: 600px) {
       .finder-box { padding: 24px 18px; }
     }
+    .connector-guide {
+  margin: 25px 0;
+  padding: 20px;
+  background: #f3f6fa;
+  border-radius: 12px;
+}
+
+.connector-guide h2 {
+  color: #14243a;
+  margin-bottom: 8px;
+}
+
+.connector-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.connector-card {
+  background: white;
+  border: 1px solid #d8e0e9;
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+}
+
+.connector-card svg {
+  width: 100%;
+  max-width: 100px;
+  height: 65px;
+  display: block;
+  margin: 0 auto 8px;
+}
+
+.connector-card strong {
+  color: #203954;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .connector-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
   </style>
 </head>
 <body>
