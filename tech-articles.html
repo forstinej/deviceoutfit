@@ -56,6 +56,30 @@
 
     .section-title { text-align: center; margin-bottom: 25px; }
 
+    .article-search {
+      width: 100%;
+      max-width: 500px;
+      display: block;
+      margin: 0 auto 25px;
+      padding: 14px 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .article-search:focus {
+      border-color: #1769aa;
+      box-shadow: 0 0 0 3px rgba(23,105,170,.12);
+    }
+
+    #no-results {
+      display: none;
+      text-align: center;
+      color: #64748b;
+      padding: 20px;
+    }
+
     .articles {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -180,6 +204,15 @@
       <p>Select an article below to start reading.</p>
     </div>
 
+    <input
+      type="search"
+      id="articleSearch"
+      class="article-search"
+      placeholder="Search articles..."
+      aria-label="Search tech articles"
+      oninput="searchArticles()"
+    >
+
     <div class="articles">
 
       <button class="article-card" onclick="openArticle(0)">
@@ -249,6 +282,8 @@
       </button>
 
     </div>
+
+    <p id="no-results">No articles found. Try a different search.</p>
   </section>
 
   <section id="article-view">
@@ -606,6 +641,29 @@ const articles = [
 }
 
 ];
+
+function searchArticles() {
+  const searchTerm = document.getElementById("articleSearch").value
+    .toLowerCase()
+    .trim();
+
+  const articleCards = document.querySelectorAll(".article-card");
+  let visibleCount = 0;
+
+  articleCards.forEach(function(card) {
+    const articleText = card.textContent.toLowerCase();
+    const matches = articleText.includes(searchTerm);
+
+    card.style.display = matches ? "" : "none";
+
+    if (matches) {
+      visibleCount++;
+    }
+  });
+
+  document.getElementById("no-results").style.display =
+    visibleCount === 0 ? "block" : "none";
+}
 
 function openArticle(index) {
   document.getElementById("article-list").style.display = "none";
