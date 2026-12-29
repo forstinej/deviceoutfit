@@ -359,17 +359,24 @@
       header p { font-size: 11px; letter-spacing: .8px; }
     }
 
-  </style>
+  
+/* DeviceOutfit reference-inspired brand banner and navigation */
+header.brand-header{box-sizing:border-box;width:100%;min-height:158px;padding:10px 2.5%;display:flex;align-items:center;justify-content:space-between;gap:24px;background:linear-gradient(180deg,#fff 0%,#f7fbff 100%);border-bottom:5px solid #d8e8f7;box-shadow:0 2px 9px rgba(15,48,82,.12)}
+header.brand-header .brand-logo{display:block;width:min(43%,390px);max-height:145px;height:auto;object-fit:contain;object-position:left center;flex:0 1 auto}
+header.brand-header .device-icons{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-left:auto;padding:0;flex:1 1 auto;min-width:0}
+header.brand-header .device-icons svg{display:block;width:clamp(48px,7vw,78px);height:clamp(48px,7vw,72px);overflow:visible;filter:drop-shadow(0 4px 4px rgba(20,45,75,.18));flex:0 1 auto}
+nav{box-sizing:border-box;width:100%;min-height:43px;padding:0 2.5%;display:flex;align-items:stretch;justify-content:flex-start;flex-wrap:wrap;gap:0;background:linear-gradient(180deg,#174d7f 0%,#092e56 100%);border-bottom:2px solid #48a9ef;box-shadow:0 3px 7px rgba(8,37,68,.2)}
+nav a{display:flex;align-items:center;min-height:43px;padding:0 17px;color:#fff!important;text-decoration:none!important;font-size:13px;font-weight:600;white-space:nowrap;border-right:1px solid rgba(255,255,255,.24);transition:background .18s ease}
+nav a:hover{background:rgba(75,174,245,.22);text-decoration:none!important}
+@media(max-width:760px){header.brand-header{min-height:112px;padding:8px 3%;gap:8px}header.brand-header .brand-logo{width:min(46%,250px);max-height:100px}header.brand-header .device-icons{gap:3px}header.brand-header .device-icons svg{width:clamp(30px,8vw,48px);height:clamp(34px,8vw,48px)}nav{flex-wrap:nowrap;overflow-x:auto;padding:0 2%;scrollbar-width:thin}nav a{padding:0 12px;font-size:12px}}
+
+</style>
 </head>
 
 <body>
 
-<header>
-  <img src="see(2).webp" alt="DeviceOutfit Logo">
-  <div>
-    <h1>DeviceOutfit</h1>
-    <p>Dress Your Device Right.</p>
-  </div>
+<header class="brand-header">
+  <img class="brand-logo" src="see(2).webp" alt="DeviceOutfit — Dress Your Device Right">
   <div class="device-icons" aria-label="Laptop, smartphone, and tablet devices">
   <svg viewBox="0 0 100 76" role="img" aria-label="Laptop">
     <defs><linearGradient id="lap-metal" x2="0.9" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#b8c7d8"/><stop offset="1" stop-color="#657b94"/></linearGradient><linearGradient id="lap-screen" x2="1" y2="1"><stop stop-color="#073b78"/><stop offset=".55" stop-color="#168fe8"/><stop offset="1" stop-color="#8be0ff"/></linearGradient></defs>
