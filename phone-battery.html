@@ -320,6 +320,10 @@
     </div>
   </section>
 
+  <div class="note" style="max-width:850px;margin:0 auto 28px;line-height:1.6;">
+    <strong>How this finder works:</strong> It creates a targeted Amazon search from the details you enter. It does not access your device, inspect the original component, or confirm that any result is compatible. Check the original part number and manufacturer specifications, and verify the seller's exact compatibility information before purchasing.
+  </div>
+
   <section class="faq-section">
     <h2>Phone Replacement Battery FAQs</h2>
 
@@ -389,7 +393,10 @@
     const searchTerms = manufacturer + " " + model + " replacement battery";
     const amazonURL = "https://www.amazon.com/s?k=" + encodeURIComponent(searchTerms) + "&tag=jta04-20";
 
-    window.open(amazonURL, "_blank", "noopener,noreferrer");
+    const confirmed = window.confirm("This opens a product search, not a verified compatibility result. Before ordering, compare the exact device model and original part number, connector, dimensions, and required specifications with the seller's listing. Continue?");
+    if (confirmed) {
+      window.open(amazonURL, "_blank", "noopener,noreferrer");
+    }
   });
 </script>
 
