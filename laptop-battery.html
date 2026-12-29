@@ -8,7 +8,7 @@
 
   <title>Laptop Battery Finder | Compatible Dell, HP, Lenovo & More | DeviceOutfit</title>
 
-  <meta name="description" content="Find compatible replacement laptop batteries by manufacturer and exact model. Search for Dell, HP, Lenovo, Acer, ASUS, Apple MacBook and more.">
+  <meta name="description" content="Research laptop battery replacements by exact model and original battery part number. Learn which specifications to compare before purchasing.">
 
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://deviceoutfit.com/laptop-battery.html">
@@ -263,8 +263,8 @@
 
 <main>
   <section class="finder-box">
-    <h2>Find a Compatible Laptop Replacement Battery</h2>
-    <p>Use this laptop battery finder to search for replacement batteries for Dell, HP, Lenovo, Apple MacBook, ASUS, Acer, Microsoft Surface, Samsung, MSI and other laptop brands.</p>
+    <h2>Research a Replacement Laptop Battery</h2>
+    <p>Enter your laptop brand and full model to open a targeted marketplace search. This tool does not test or verify individual listings. Confirm the original battery part number and all specifications before buying.</p>
 
     <form id="batteryForm">
       <label for="manufacturer">Laptop Manufacturer</label>
@@ -290,11 +290,15 @@
         required
       >
 
-      <button type="submit">Find My Battery</button>
+      <button type="submit">Search Battery Listings</button>
     </form>
 
     <div class="note">
-      <strong>Important:</strong> Laptop replacement batteries are model-specific. Verify the complete laptop model and battery part number before purchasing. Similar-looking batteries may have different connectors, voltages, or dimensions.
+      <strong>Compatibility warning:</strong> This form creates a targeted product search; it does not verify compatibility. Laptop batteries can differ even within the same product family. Confirm the original battery part number, voltage, capacity, connector, dimensions, mounting points, and the seller's supported-model list before ordering.
+    </div>
+    <div class="note" style="margin-top:18px;">
+      <strong>Before you search:</strong> If the battery is removable, shut the laptop down and follow the manufacturer's instructions before checking its label. For an internal battery, use the official service manual or manufacturer support page. Do not open a device if you are unsure how to disconnect the battery safely.
+      <p><a href="laptop-battery-checklist.html">Read the complete laptop battery identification and compatibility checklist.</a></p>
     </div>
   </section>
 
@@ -367,7 +371,12 @@
     const searchTerms = manufacturer + " " + model + " replacement battery";
     const amazonURL = "https://www.amazon.com/s?k=" + encodeURIComponent(searchTerms) + "&tag=jta04-20";
 
-    window.open(amazonURL, "_blank", "noopener,noreferrer");
+    const confirmed = window.confirm(
+      "DeviceOutfit will open a product search, not a verified compatibility result. Before buying, compare the listing with your original battery part number, voltage, dimensions, connector, and exact laptop model. Continue to Amazon?"
+    );
+    if (confirmed) {
+      window.open(amazonURL, "_blank", "noopener,noreferrer");
+    }
   });
 </script>
 
