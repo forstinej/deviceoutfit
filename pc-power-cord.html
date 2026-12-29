@@ -227,7 +227,16 @@
     header h1 { margin: 0; font-size: 36px; font-weight: 800; letter-spacing: .5px; color: #173f68; }
     header p { margin: 8px 0 0; font-size: 17px; letter-spacing: .5px; color: #3978b8; }
     @media (max-width: 600px) { header h1 { font-size: 30px; } header p { font-size: 14px; } }
-  </style>
+  
+    /* Modern DeviceOutfit brand header */
+    header { display: flex; align-items: center; }
+    header h1 { font-family: Inter, "Segoe UI", Arial, sans-serif; font-size: clamp(30px, 3.2vw, 42px); font-weight: 800; letter-spacing: -1.2px; line-height: 1.05; color: #123b66; }
+    header p { font-family: Inter, "Segoe UI", Arial, sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 1.15px; text-transform: uppercase; color: #087ee8; }
+    .device-icons { margin-left: auto; display: flex; align-items: center; gap: 17px; padding-left: 24px; }
+    .device-icons svg { width: 42px; height: 42px; fill: none; stroke: #087ee8; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; opacity: .95; }
+    @media (max-width: 600px) { header { flex-wrap: wrap; } .device-icons { gap: 11px; padding-left: 0; margin-left: auto; } .device-icons svg { width: 30px; height: 30px; } header p { font-size: 11px; letter-spacing: .8px; } }
+
+</style>
 </head>
 
 <body>
@@ -238,6 +247,11 @@
     <h1>DeviceOutfit</h1>
     <p>Dress Your Device Right.</p>
   </div>
+  <div class="device-icons" aria-label="Laptop, smartphone, and tablet devices">
+  <svg viewBox="0 0 48 48" role="img" aria-label="Laptop"><rect x="8" y="9" width="32" height="23" rx="2.5"/><path d="M4 37h40l-3 3H7z"/><path d="M18 36h12"/></svg>
+  <svg viewBox="0 0 48 48" role="img" aria-label="Smartphone"><rect x="14" y="4" width="20" height="40" rx="4"/><path d="M21 9h6M22 38h4"/></svg>
+  <svg viewBox="0 0 48 48" role="img" aria-label="Tablet"><rect x="8" y="4" width="32" height="40" rx="4"/><path d="M21 9h6M22 39h4"/></svg>
+</div>
 </header>
 
 <nav>
