@@ -336,6 +336,24 @@ main{max-width:980px;margin:34px auto 48px}
  #deviceoutfit-chat .do-chat-send{padding:0 14px}
 }
 
+
+/* Paid human technician escalation */
+#humanSupportPrompt{display:none;max-width:760px;margin:16px auto 0;padding:15px 18px;border:1px solid #c8e2f8;border-radius:12px;background:#f0f8ff;text-align:center}
+#humanSupportPrompt p{margin:0 0 10px;color:#36516c;font-size:14px}
+#humanSupportPrompt button,#supportCheckoutForm button{border:0;border-radius:8px;background:#087ee8;color:#fff;font-weight:700;padding:12px 18px;cursor:pointer}
+#supportCheckoutPanel{display:none;max-width:760px;margin:14px auto 0;padding:20px;border:1px solid #dce6f0;border-radius:12px;background:#fff;text-align:left}
+#supportCheckoutPanel h3{margin:0 0 6px;color:#173f68;font-size:20px}
+#supportCheckoutPanel .support-price{font-weight:700;color:#0872cf;margin:0 0 14px}
+#supportCheckoutForm{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#supportCheckoutForm label{display:block;font-size:13px;font-weight:600;color:#42546a}
+#supportCheckoutForm input,#supportCheckoutForm select,#supportCheckoutForm textarea{display:block;width:100%;margin-top:5px;padding:11px;border:1px solid #cfdbe7;border-radius:7px;font:14px Arial,sans-serif;color:#25364a;background:#fff}
+#supportCheckoutForm .support-wide{grid-column:1/-1}
+#supportCheckoutForm textarea{min-height:95px;resize:vertical}
+#supportCheckoutForm button{grid-column:1/-1}
+#supportCheckoutStatus{margin:10px 0 0;font-size:13px;color:#53677c}
+#paymentReturnNotice{display:none;margin:0 auto 16px;max-width:760px;padding:13px 16px;border-radius:9px;background:#edf8f0;border:1px solid #b9dfc3;color:#245b35;font-size:14px}
+@media(max-width:600px){#supportCheckoutForm{grid-template-columns:1fr}#supportCheckoutForm .support-wide{grid-column:auto}#supportCheckoutForm button{grid-column:auto}}
+
 </style>
 </head>
 
@@ -386,6 +404,35 @@ main{max-width:980px;margin:34px auto 48px}
           </form>
           <div class="do-chat-footnote">A technician may be needed for hands-on repairs.</div>
         </div>
+
+        <div id="humanSupportPrompt" aria-live="polite">
+          <p>KIM recommends help from a human technician for this issue.</p>
+          <button type="button" id="showSupportCheckout">Request technician support · $10.95</button>
+        </div>
+        <section id="supportCheckoutPanel" aria-label="Request paid technician support">
+          <h3>Request Human Technician Support</h3>
+          <p class="support-price">One-time support ticket: $10.95 USD. Parts and software, if needed, are separate.</p>
+          <form id="supportCheckoutForm">
+            <label>Full name<input name="name" maxlength="100" autocomplete="name" required></label>
+            <label>Email address<input name="email" type="email" maxlength="254" autocomplete="email" required></label>
+            <label>Phone number (optional)<input name="phone" type="tel" maxlength="30" autocomplete="tel"></label>
+            <label>Device
+              <select name="device" required>
+                <option value="">Select your device</option>
+                <option>Windows Computer</option><option>Mac Computer</option><option>Chromebook</option>
+                <option>iPhone</option><option>Android Smartphone</option><option>iPad</option><option>Android Tablet</option>
+              </select>
+            </label>
+            <label>Support method
+              <select name="method" required>
+                <option>Live Chat</option><option>Phone Consultation</option><option>Remote Assistance</option>
+              </select>
+            </label>
+            <label class="support-wide">Describe the problem<textarea name="issue" minlength="5" maxlength="5000" required placeholder="Describe what is happening and what you have already tried."></textarea></label>
+            <button type="submit" id="supportCheckoutSubmit">Continue to Secure Payment · $10.95</button>
+          </form>
+          <p id="supportCheckoutStatus" role="status">You will be redirected to Stripe's secure checkout. Your ticket is created only after payment is verified.</p>
+        </section>
       </div>
     </section>
   </main>
@@ -411,6 +458,43 @@ main{max-width:980px;margin:34px auto 48px}
 <script>
 (() => {
   const ENDPOINT = "https://mifsfxgpwxrctadrjssw.supabase.co/functions/v1/ai-support";
+  const CHECKOUT_ENDPOINT = "https://mifsfxgpwxrctadrjssw.supabase.co/functions/v1/create-support-checkout";
+  const supportPrompt=document.getElementById("humanSupportPrompt");
+  const supportPanel=document.getElementById("supportCheckoutPanel");
+  const supportForm=document.getElementById("supportCheckoutForm");
+  const supportStatus=document.getElementById("supportCheckoutStatus");
+  const supportSubmit=document.getElementById("supportCheckoutSubmit");
+  document.getElementById("showSupportCheckout")?.addEventListener("click",()=>{
+    supportPanel.style.display="block";
+    supportPanel.scrollIntoView({behavior:"smooth",block:"center"});
+  });
+  const paymentState=new URLSearchParams(location.search).get("support_payment");
+  if(paymentState==="success"){
+    const notice=document.createElement("div");notice.id="paymentReturnNotice";
+    notice.textContent="Payment submitted. Stripe is verifying it and your support ticket will be created after confirmation. Keep an eye on your email.";
+    notice.style.display="block";document.querySelector(".ad-panel")?.prepend(notice);
+  }else if(paymentState==="cancelled"){
+    const notice=document.createElement("div");notice.id="paymentReturnNotice";
+    notice.textContent="Checkout was cancelled. No payment was completed and no support ticket was created.";
+    notice.style.display="block";document.querySelector(".ad-panel")?.prepend(notice);
+  }
+  supportForm?.addEventListener("submit",async event=>{
+    event.preventDefault();
+    if(!supportForm.reportValidity())return;
+    const fields=new FormData(supportForm);
+    const payload=Object.fromEntries(fields.entries());
+    supportSubmit.disabled=true;supportSubmit.textContent="Opening secure checkout…";
+    supportStatus.textContent="Preparing your secure Stripe checkout.";
+    try{
+      const response=await fetch(CHECKOUT_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY,"Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify(payload)});
+      const data=await response.json().catch(()=>({}));
+      if(!response.ok||!data.success||!data.checkout_url)throw new Error(data.error||"Unable to start checkout.");
+      location.assign(data.checkout_url);
+    }catch(error){
+      supportStatus.textContent=error.message||"Unable to start checkout. Please try again.";
+      supportSubmit.disabled=false;supportSubmit.textContent="Continue to Secure Payment · $10.95";
+    }
+  });
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_0NjzhTqPIRHbKU4r_laTZQ_kCKYt1Mz";
   const form=document.getElementById("doChatForm"), input=document.getElementById("doChatInput");
   const sendButton=document.getElementById("doChatSend"), messagesElement=document.getElementById("doChatMessages");
@@ -431,7 +515,7 @@ main{max-width:980px;margin:34px auto 48px}
       const response=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY,"Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({messages:conversation.slice(-12)})});
       const data=await response.json().catch(()=>({}));
       if(!response.ok||!data.success||typeof data.reply!=="string")throw new Error(data.error||data.message||"Support service error ("+response.status+").");
-      typing.remove();conversation.push({role:"assistant",content:data.reply});addMessage("assistant",data.reply);
+      typing.remove();conversation.push({role:"assistant",content:data.reply});addMessage("assistant",data.reply);if(/human technician|technician support|escalat|specialist|hands-on repair|unable to resolve/i.test(data.reply)){supportPrompt.style.display="block";}
     }catch(error){
       typing.remove();addMessage("assistant","I'm having trouble connecting to the support service right now. Please try again in a moment.",true);
       console.error("DeviceTechAssist chat error:",error);conversation.pop();input.value=message;
