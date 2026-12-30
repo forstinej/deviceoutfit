@@ -368,7 +368,7 @@ main{max-width:980px;margin:34px auto 48px}
           </div>
           <div class="do-chat-notice">You're chatting with an AI assistant. Please don't share passwords, verification codes, or payment information.</div>
           <div class="do-chat-messages" id="doChatMessages" aria-live="polite">
-            <div class="do-chat-message assistant">Hello! I'm DeviceTechAssist's AI support assistant. What technology problem can I help you with today?</div>
+            <div class="do-chat-message assistant">Hello! I'm KIM, your support assistant. What technology problem can I help you with today?</div>
           </div>
           <form class="do-chat-compose" id="doChatForm">
             <textarea id="doChatInput" rows="2" maxlength="4000" placeholder="Describe your device problem..." aria-label="Your message" required></textarea>
@@ -405,7 +405,7 @@ main{max-width:980px;margin:34px auto 48px}
   const form=document.getElementById("doChatForm"), input=document.getElementById("doChatInput");
   const sendButton=document.getElementById("doChatSend"), messagesElement=document.getElementById("doChatMessages");
   if(!form||!input||!sendButton||!messagesElement)return;
-  const conversation=[{role:"assistant",content:"Hello! I'm DeviceTechAssist's AI support assistant. What technology problem can I help you with today?"}];
+  const conversation=[{role:"assistant",content:"Hello! I'm KIM, your support assistant. What technology problem can I help you with today?"}];
   let sending=false;
   function addMessage(role,text,isError=false){
     const bubble=document.createElement("div");bubble.className="do-chat-message "+role+(isError?" error":"");bubble.textContent=text;
