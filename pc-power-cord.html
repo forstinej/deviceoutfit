@@ -264,46 +264,46 @@ header.brand-header .brand-logo{display:block;width:min(43%,390px);max-height:14
 header.brand-header .device-icons{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-left:auto;padding:0;flex:1 1 auto;min-width:0}
 header.brand-header .device-icons svg{display:block;width:clamp(48px,7vw,78px);height:clamp(48px,7vw,72px);overflow:visible;filter:drop-shadow(0 4px 4px rgba(20,45,75,.18));flex:0 1 auto}
 
+
+
+/* Exact uploaded banner image with transparent, functional navigation hotspots. */
+header.banner-header{position:relative;width:100%;margin:0;padding:0;background:#fff;border:0;box-shadow:none;line-height:0}
+header.banner-header>img{display:block;width:100%;height:auto;margin:0;padding:0}
+header.banner-header nav.site-nav{position:absolute;left:0;right:0;bottom:0;height:16.8%;min-height:0;width:100%;margin:0;padding:0 2.4%;display:flex;align-items:stretch;gap:0;background:transparent;border:0;box-shadow:none;overflow:visible;line-height:normal}
+header.banner-header nav.site-nav>a,header.banner-header nav.site-nav>.nav-dropdown,header.banner-header nav.site-nav>.nav-soon{display:flex;align-items:stretch;justify-content:center;height:100%;min-height:0;margin:0;padding:0;background:transparent;border:0;color:transparent!important;font-size:0;line-height:0}
+header.banner-header nav.site-nav>a:nth-of-type(1){flex:0 0 8.2%}
+header.banner-header nav.site-nav>.nav-dropdown:nth-of-type(1){flex:0 0 13.5%}
+header.banner-header nav.site-nav>.nav-dropdown:nth-of-type(2){flex:0 0 12.2%}
+header.banner-header nav.site-nav>a:nth-of-type(2){flex:0 0 22.5%}
+header.banner-header nav.site-nav>.nav-soon{flex:0 0 20%}
+header.banner-header nav.site-nav>a:nth-last-of-type(2){flex:0 0 8.5%}
+header.banner-header nav.site-nav>a:last-of-type{flex:0 0 8.5%}
+header.banner-header nav.site-nav a{color:transparent!important;font-size:0!important;padding:0!important;border:0!important;background:transparent!important}
+header.banner-header nav.site-nav .nav-dropdown>summary{display:block;width:100%;height:100%;list-style:none;color:transparent;font-size:0;cursor:pointer}
+header.banner-header nav.site-nav .nav-dropdown>summary::-webkit-details-marker{display:none}
+header.banner-header nav.site-nav .dropdown-menu{display:none;position:absolute;z-index:20;top:100%;left:8%;min-width:220px;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.2);line-height:1.4}
+header.banner-header nav.site-nav .nav-dropdown[open] .dropdown-menu{display:block}
+header.banner-header nav.site-nav .dropdown-menu a{display:block;padding:10px 14px!important;color:#173f68!important;font-size:14px!important;white-space:nowrap}
+header.banner-header nav.site-nav .nav-soon{cursor:default}
+
 </style>
 </head>
 
 <body>
 
-<header class="brand-header">
-  <img class="brand-logo" src="see(2).webp" alt="DeviceOutfit — Dress Your Device Right">
-  <div class="device-icons" aria-label="Laptop, smartphone, and tablet devices">
-  <svg viewBox="0 0 100 76" role="img" aria-label="Laptop">
-    <defs><linearGradient id="lap-metal" x2="0.9" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#b8c7d8"/><stop offset="1" stop-color="#657b94"/></linearGradient><linearGradient id="lap-screen" x2="1" y2="1"><stop stop-color="#073b78"/><stop offset=".55" stop-color="#168fe8"/><stop offset="1" stop-color="#8be0ff"/></linearGradient></defs>
-    <rect x="15" y="4" width="70" height="49" rx="4" fill="url(#lap-metal)" stroke="#526982" stroke-width="1.5"/><rect x="19" y="8" width="62" height="41" rx="2" fill="url(#lap-screen)"/><path d="M21 10h43L35 47H21z" fill="#fff" opacity=".22"/><circle cx="50" cy="6" r="1" fill="#40556d"/><path d="M7 56h86l-7 10H14z" fill="url(#lap-metal)" stroke="#657b94" stroke-width="1.2"/><path d="M39 57h22l2 4H37z" fill="#71859c"/><path d="M14 57h72" stroke="#fff" stroke-width="1" opacity=".8"/>
-  </svg>
-  <svg viewBox="0 0 100 76" role="img" aria-label="MacBook">
-    <defs><linearGradient id="mac-metal" x2="1" y2="1"><stop stop-color="#f8fbff"/><stop offset=".5" stop-color="#c7d0dc"/><stop offset="1" stop-color="#8292a5"/></linearGradient><linearGradient id="mac-screen" x2="1" y2="1"><stop stop-color="#081d4b"/><stop offset=".5" stop-color="#2765d9"/><stop offset="1" stop-color="#9ce7f4"/></linearGradient></defs>
-    <rect x="16" y="3" width="68" height="50" rx="5" fill="url(#mac-metal)" stroke="#53677e" stroke-width="1.4"/><rect x="20" y="7" width="60" height="42" rx="2" fill="url(#mac-screen)"/><path d="M22 9h41L36 47H22z" fill="#fff" opacity=".22"/><circle cx="50" cy="5" r=".9" fill="#465b72"/><path d="M9 56h82l-6 8H15z" fill="url(#mac-metal)" stroke="#72849a" stroke-width="1"/><path d="M39 57h22l2 3H37z" fill="#8292a5"/><path d="M17 56h66" stroke="#fff" stroke-width="1" opacity=".9"/>
-  </svg>
-  <svg viewBox="0 0 100 76" role="img" aria-label="Tablet">
-    <defs><linearGradient id="tab-metal" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#b9c8d9"/><stop offset="1" stop-color="#647991"/></linearGradient><linearGradient id="tab-screen" x2="1" y2="1"><stop stop-color="#17468f"/><stop offset=".5" stop-color="#15a7c6"/><stop offset="1" stop-color="#b5edda"/></linearGradient></defs>
-    <rect x="24" y="2" width="52" height="70" rx="6" fill="url(#tab-metal)" stroke="#566c84" stroke-width="1.4"/><rect x="28" y="7" width="44" height="58" rx="2.5" fill="url(#tab-screen)"/><path d="M30 9h29L32 50H30z" fill="#fff" opacity=".22"/><circle cx="50" cy="4.5" r="1" fill="#4b6077"/><circle cx="50" cy="68.5" r="1.7" fill="#eef4fa"/>
-  </svg>
-  <svg viewBox="0 0 100 76" role="img" aria-label="iPad">
-    <defs><linearGradient id="ipad-metal" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#d4dce6"/><stop offset="1" stop-color="#778ba1"/></linearGradient><linearGradient id="ipad-screen" x2="1" y2="1"><stop stop-color="#321b72"/><stop offset=".48" stop-color="#df5599"/><stop offset="1" stop-color="#ffb85e"/></linearGradient></defs>
-    <rect x="25" y="2" width="50" height="70" rx="6" fill="url(#ipad-metal)" stroke="#586d84" stroke-width="1.4"/><rect x="29" y="7" width="42" height="58" rx="2.5" fill="url(#ipad-screen)"/><path d="M31 9h27L33 50h-2z" fill="#fff" opacity=".23"/><circle cx="50" cy="4.5" r="1" fill="#40566f"/><circle cx="50" cy="68.5" r="1.7" fill="#edf3f9"/>
-  </svg>
-  <svg viewBox="0 0 100 76" role="img" aria-label="Smartphone">
-    <defs><linearGradient id="phone-metal" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="#aebed0"/><stop offset="1" stop-color="#52677f"/></linearGradient><linearGradient id="phone-screen" x2="1" y2="1"><stop stop-color="#092e68"/><stop offset=".5" stop-color="#1d9eea"/><stop offset="1" stop-color="#ed70b0"/></linearGradient></defs>
-    <rect x="36" y="1" width="28" height="73" rx="7" fill="url(#phone-metal)" stroke="#52677f" stroke-width="1.4"/><rect x="39" y="6" width="22" height="62" rx="4" fill="url(#phone-screen)"/><path d="M41 8h12L41 40z" fill="#fff" opacity=".24"/><rect x="46" y="3.5" width="8" height="1.7" rx="1" fill="#344a63"/><circle cx="50" cy="71" r="1.4" fill="#eef4fa"/>
-  </svg></div>
-</header>
-
-<nav class="site-nav" aria-label="Main navigation">
-  <a href="index.html">Home</a>
+<header class="banner-header">
+  <img src="/deviceoutfit-banner.jpg" alt="DeviceOutfit — Dress Your Device Right. Replacement parts for phones, tablets, laptops, and computers." fetchpriority="high">
+  <nav class="site-nav" aria-label="Main navigation">
+  <a href="/index.html">Home</a>
   <details class="nav-dropdown"><summary>Parts Finders</summary><div class="dropdown-menu">
-    <a href="phone-battery.html">Phone Battery Finder</a><a href="tablet-battery.html">Tablet Battery Finder</a><a href="laptop-battery.html">Laptop Battery Finder</a><a href="phone-screen.html">Phone Screen Finder</a><a href="laptop-screen.html">Laptop Screen Finder</a><a href="pc-power-cord.html">PC Power Cord Finder</a><a href="monitor-connector-finder.html">Monitor Connector Finder</a>
+    <a href="/phone-battery.html">Phone Battery Finder</a><a href="/tablet-battery.html">Tablet Battery Finder</a><a href="/laptop-battery.html">Laptop Battery Finder</a><a href="/phone-screen.html">Phone Screen Finder</a><a href="/laptop-screen.html">Laptop Screen Finder</a><a href="/pc-power-cord.html">PC Power Cord Finder</a><a href="/monitor-connector-finder.html">Monitor Connector Finder</a>
   </div></details>
-  <details class="nav-dropdown"><summary>Tech Articles</summary><div class="dropdown-menu"><a href="tech-articles.html">All Tech Articles</a><a href="laptop-battery-checklist.html">Laptop Battery Checklist</a></div></details>
-  <a href="parts-discovery.html">Parts Discovery Assistance</a>
+  <details class="nav-dropdown"><summary>Tech Articles</summary><div class="dropdown-menu"><a href="/tech-articles.html">All Tech Articles</a><a href="/laptop-battery-checklist.html">Laptop Battery Checklist</a></div></details>
+  <a href="/parts-discovery.html">Parts Discovery Assistance</a>
   <span class="nav-soon">DeviceTechAssist <span class="coming-soon">Coming Soon</span></span>
-  <a href="about.html">About</a><a href="mailto:computercasefiles@gmail.com">Contact</a>
+  <a href="/about.html">About</a><a href="mailto:computercasefiles@gmail.com">Contact</a>
 </nav>
+</header>
 
 <section class="hero">
   <h2>PC Power Cord Finder</h2>
