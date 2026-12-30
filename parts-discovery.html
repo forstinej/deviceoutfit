@@ -460,6 +460,7 @@ main{max-width:980px;margin:34px auto 48px}
   const ENDPOINT = "https://mifsfxgpwxrctadrjssw.supabase.co/functions/v1/ai-support";
   const CHECKOUT_ENDPOINT = "https://mifsfxgpwxrctadrjssw.supabase.co/functions/v1/create-paypal-support-order";
   const CAPTURE_ENDPOINT = "https://mifsfxgpwxrctadrjssw.supabase.co/functions/v1/capture-paypal-support-order";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_0NjzhTqPIRHbKU4r_laTZQ_kCKYt1Mz";
   const supportPrompt=document.getElementById("humanSupportPrompt");
   const supportPanel=document.getElementById("supportCheckoutPanel");
   const supportForm=document.getElementById("supportCheckoutForm");
@@ -509,7 +510,6 @@ main{max-width:980px;margin:34px auto 48px}
       supportSubmit.disabled=false;supportSubmit.textContent="Continue to PayPal · $10.95";
     }
   });
-  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_0NjzhTqPIRHbKU4r_laTZQ_kCKYt1Mz";
   const form=document.getElementById("doChatForm"), input=document.getElementById("doChatInput");
   const sendButton=document.getElementById("doChatSend"), messagesElement=document.getElementById("doChatMessages");
   if(!form||!input||!sendButton||!messagesElement)return;
