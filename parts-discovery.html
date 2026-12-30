@@ -324,50 +324,24 @@ header.banner-header nav.site-nav .nav-soon{cursor:default}
 
   <main>
     <section class="assistance">
-
-      <h2>Get Technical Assistance</h2>
-
-      <p class="assistance-intro">
-        Sometimes finding the right replacement part requires a little extra help. DeviceTechAssist provides a place to request technical support for computers, smartphones, and tablets when you need help troubleshooting a problem or identifying the next step.
-      </p>
-
-      <div style="max-width:820px;margin:30px auto;text-align:left;line-height:1.7;">
-        <h2>Start with these checks before requesting help</h2>
-        <p>A useful repair question begins with a clear description of the symptoms and the steps already tried. These checks can help narrow down whether you need a replacement part, a software fix, or a more detailed diagnosis.</p>
-        <h3>1. Identify the device</h3>
-        <ul>
-          <li>Record the manufacturer, complete model number, and approximate age of the device.</li>
-          <li>For a computer, note the operating system and whether the issue began after an update, drop, liquid spill, or hardware change.</li>
-          <li>For a phone or tablet, note the model and whether the problem affects charging, the display, sound, connectivity, or another function.</li>
-        </ul>
-        <h3>2. Describe the symptom precisely</h3>
-        <p>Write down what happens, what you expected to happen, any error message, indicator lights, unusual sounds, and whether the problem is constant or intermittent. “Won't turn on” is a starting point; “power light comes on, fan spins, but screen stays black” gives a technician more useful information.</p>
-        <h3>3. Try safe, basic checks</h3>
-        <ul>
-          <li>Confirm the outlet and power adapter are working with a compatible device, where safe to do so.</li>
-          <li>Check cables and connectors for visible damage; do not force a connector into a port.</li>
-          <li>Restart the device if it is safe and responsive, and note any changes.</li>
-          <li>For network problems, check whether other devices can connect to the same network.</li>
-          <li>For a computer display issue, verify monitor power, input selection, and cable seating.</li>
-        </ul>
-        <h3>4. Avoid replacing parts before the fault is isolated</h3>
-        <p>A device that will not charge may have a failed adapter, damaged port, worn battery, or internal power fault. A blank screen may involve the display, cable, memory, graphics hardware, or power. Similar symptoms can have different causes, so a replacement part should not be selected until the likely fault and required part are identified.</p>
-        <h3>5. Protect your information and safety</h3>
-        <p>Back up important data when possible. Never share passwords, verification codes, payment-card details, or remote-access credentials in a public question. Stop using a device with a swollen, leaking, smoking, or unusually hot battery and arrange qualified service rather than attempting to force it open.</p>
-        <p><strong>When contacting a technician:</strong> Include the exact model, symptoms, error messages, when the issue started, and the troubleshooting steps already completed. This reduces guesswork and helps avoid unnecessary part purchases.</p>
-      </div>
-
       <div class="ad-panel">
         <h3>Need Help With Your Device?</h3>
-        <p>Visit DeviceTechAssist to request technical assistance with computers, smartphones, and tablets. Describe the problem and get started with a support request.</p>
-        <div class="ad-container">
-          <a href="https://devicetechassist.com" target="_blank" rel="noopener noreferrer"
-             style="display:inline-block;padding:15px 28px;background:#0874d1;color:#fff;text-decoration:none;font-weight:bold;border-radius:8px;">
-            Visit DeviceTechAssist
-          </a>
+        <p>Chat with DeviceTechAssist's AI support assistant for help with computers, smartphones, and tablets. Describe the issue below to get started.</p>
+        <div id="deviceoutfit-chat" aria-label="DeviceTechAssist AI live chat">
+          <div class="do-chat-header">
+            <div><h3 class="do-chat-title">DeviceTechAssist AI Support</h3><div class="do-chat-subtitle">Chat support for your device questions</div></div>
+          </div>
+          <div class="do-chat-notice">You're chatting with an AI assistant. Please don't share passwords, verification codes, or payment information.</div>
+          <div class="do-chat-messages" id="doChatMessages" aria-live="polite">
+            <div class="do-chat-message assistant">Hello! I'm DeviceTechAssist's AI support assistant. What technology problem can I help you with today?</div>
+          </div>
+          <form class="do-chat-compose" id="doChatForm">
+            <textarea id="doChatInput" rows="2" maxlength="4000" placeholder="Describe your device problem..." aria-label="Your message" required></textarea>
+            <button class="do-chat-send" id="doChatSend" type="submit">Send</button>
+          </form>
+          <div class="do-chat-footnote">AI-generated troubleshooting guidance. A technician may be needed for hands-on repairs.</div>
         </div>
       </div>
-
     </section>
   </main>
 
@@ -389,5 +363,36 @@ header.banner-header nav.site-nav .nav-soon{cursor:default}
     </p>
   </footer>
 
+<script>
+(() => {
+  const ENDPOINT = "https://mifsfxgpwxrctadrjssw.supabase.co/functions/v1/ai-support";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_0NjzhTqPIRHbKU4r_laTZQ_kCKYt1Mz";
+  const form=document.getElementById("doChatForm"), input=document.getElementById("doChatInput");
+  const sendButton=document.getElementById("doChatSend"), messagesElement=document.getElementById("doChatMessages");
+  if(!form||!input||!sendButton||!messagesElement)return;
+  const conversation=[{role:"assistant",content:"Hello! I'm DeviceTechAssist's AI support assistant. What technology problem can I help you with today?"}];
+  let sending=false;
+  function addMessage(role,text,isError=false){
+    const bubble=document.createElement("div");bubble.className="do-chat-message "+role+(isError?" error":"");bubble.textContent=text;
+    messagesElement.appendChild(bubble);messagesElement.scrollTop=messagesElement.scrollHeight;return bubble;
+  }
+  form.addEventListener("submit",async event=>{
+    event.preventDefault();const message=input.value.trim();if(!message||sending)return;
+    addMessage("user",message);conversation.push({role:"user",content:message});input.value="";
+    sending=true;sendButton.disabled=true;input.disabled=true;sendButton.textContent="…";
+    const typing=document.createElement("div");typing.className="do-chat-typing";typing.textContent="AI assistant is thinking…";
+    messagesElement.appendChild(typing);messagesElement.scrollTop=messagesElement.scrollHeight;
+    try{
+      const response=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY,"Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({messages:conversation.slice(-12)})});
+      const data=await response.json().catch(()=>({}));
+      if(!response.ok||!data.success||typeof data.reply!=="string")throw new Error(data.error||data.message||"Support service error ("+response.status+").");
+      typing.remove();conversation.push({role:"assistant",content:data.reply});addMessage("assistant",data.reply);
+    }catch(error){
+      typing.remove();addMessage("assistant","I'm having trouble connecting to the support service right now. Please try again in a moment.",true);
+      console.error("DeviceTechAssist chat error:",error);conversation.pop();input.value=message;
+    }finally{sending=false;sendButton.disabled=false;input.disabled=false;sendButton.textContent="Send";input.focus();}
+  });
+})();
+</script>
 </body>
 </html>
