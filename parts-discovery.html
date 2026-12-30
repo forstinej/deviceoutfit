@@ -318,8 +318,8 @@ main{max-width:980px;margin:34px auto 48px}
 #deviceoutfit-chat .do-chat-message.user{background:#087ee8;color:#fff;border:1px solid #087ee8;border-bottom-right-radius:4px}
 #deviceoutfit-chat .do-chat-message.error{background:#fff5f5;border-color:#efc5c5;color:#963f46}
 #deviceoutfit-chat .do-chat-typing{color:#718096}
-#deviceoutfit-chat .do-chat-compose{padding:12px;background:#fff;border-top:1px solid #e5ebf1;align-items:flex-end}
-#deviceoutfit-chat .do-chat-compose textarea{min-height:104px;max-height:180px;resize:vertical;background:#f8fafc;color:#25364a;border:1px solid #d8e2ec;border-radius:9px;font-size:14px;line-height:1.5;padding:12px}
+#deviceoutfit-chat .do-chat-compose{display:flex;width:100%;padding:12px;background:#fff;border-top:1px solid #e5ebf1;align-items:flex-end;gap:10px}
+#deviceoutfit-chat .do-chat-compose textarea{display:block;flex:1 1 auto;width:100%;min-width:0;min-height:54px;height:54px;max-height:120px;resize:vertical;background:#f8fafc;color:#25364a;border:1px solid #d8e2ec;border-radius:9px;font-size:14px;line-height:1.5;padding:12px}
 #deviceoutfit-chat .do-chat-compose textarea::placeholder{color:#8997a8}
 #deviceoutfit-chat .do-chat-compose textarea:focus{border-color:#1688e8;box-shadow:0 0 0 3px rgba(22,136,232,.1)}
 #deviceoutfit-chat .do-chat-send{min-height:46px;padding:0 20px;background:#087ee8;border-radius:9px;transition:background .18s ease}
@@ -331,7 +331,8 @@ main{max-width:980px;margin:34px auto 48px}
  .ad-panel>p{font-size:14px;margin-bottom:18px}
  #deviceoutfit-chat .do-chat-messages{height:250px;padding:13px}
  #deviceoutfit-chat .do-chat-message{max-width:92%}
- #deviceoutfit-chat .do-chat-compose{padding:9px}
+ #deviceoutfit-chat .do-chat-compose{padding:9px;gap:8px}
+ #deviceoutfit-chat .do-chat-compose textarea{width:100%;min-height:50px;height:50px}
  #deviceoutfit-chat .do-chat-send{padding:0 14px}
 }
 
@@ -380,7 +381,7 @@ main{max-width:980px;margin:34px auto 48px}
             <div class="do-chat-message assistant">Hello! I'm KIM, your support assistant. What technology problem can I help you with today?</div>
           </div>
           <form class="do-chat-compose" id="doChatForm">
-            <textarea id="doChatInput" rows="4" maxlength="4000" placeholder="Describe your device problem..." aria-label="Your message" required></textarea>
+            <textarea id="doChatInput" rows="2" maxlength="4000" placeholder="Describe your device problem..." aria-label="Your message" required></textarea>
             <button class="do-chat-send" id="doChatSend" type="submit">Send</button>
           </form>
           <div class="do-chat-footnote">AI-generated troubleshooting guidance. A technician may be needed for hands-on repairs.</div>
