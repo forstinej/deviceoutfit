@@ -410,12 +410,12 @@ main{max-width:980px;margin:34px auto 48px}
         </div>
 
         <div id="humanSupportPrompt" aria-live="polite">
-          <p>KIM recommends help from a human technician for this issue.</p>
-          <button type="button" id="showSupportCheckout">Request technician support · $10.95</button>
+          <p>Need hands-on help? Request a DeviceTechAssist technician to work with you remotely.</p>
+          <button type="button" id="showSupportCheckout">Request Remote Support · $35.00</button>
         </div>
-        <section id="supportCheckoutPanel" aria-label="Request paid technician support">
-          <h3>Request Human Technician Support</h3>
-          <p class="support-price">One-time support ticket: $10.95 USD. Parts and software, if needed, are separate.</p>
+        <section id="supportCheckoutPanel" aria-label="Request remote technical support">
+          <h3>DeviceTechAssist Remote Support</h3>
+          <p class="support-price">One-time remote support service: $35.00 USD. A technician will review your request and contact you to arrange the remote session. Parts and software, if needed, are separate.</p>
           <form id="supportCheckoutForm">
             <label>Full name<input name="name" maxlength="100" autocomplete="name" required></label>
             <label>Email address<input name="email" type="email" maxlength="254" autocomplete="email" required></label>
@@ -427,15 +427,11 @@ main{max-width:980px;margin:34px auto 48px}
                 <option>iPhone</option><option>Android Smartphone</option><option>iPad</option><option>Android Tablet</option>
               </select>
             </label>
-            <label>Support method
-              <select name="method" required>
-                <option>Live Chat</option><option>Phone Consultation</option><option>Remote Assistance</option>
-              </select>
-            </label>
+            <input type="hidden" name="method" value="Remote Assistance">
             <label class="support-wide">Describe the problem<textarea name="issue" minlength="5" maxlength="5000" required placeholder="Describe what is happening and what you have already tried."></textarea></label>
-            <button type="submit" id="supportCheckoutSubmit">Continue to PayPal · $10.95</button>
+            <button type="submit" id="supportCheckoutSubmit">Continue to PayPal · $35.00</button>
           </form>
-          <p id="supportCheckoutStatus" role="status">You will be redirected to PayPal's secure checkout. Your ticket is created only after payment is confirmed.</p>
+          <p id="supportCheckoutStatus" role="status">You will be redirected to PayPal's secure checkout. Your remote support request is submitted only after payment is confirmed.</p>
         </section>
       </div>
     </section>
@@ -485,7 +481,7 @@ main{max-width:980px;margin:34px auto 48px}
         const response=await fetch(CAPTURE_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY,"Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({orderID:paypalOrderId})});
         const data=await response.json().catch(()=>({}));
         if(!response.ok||!data.success)throw new Error(data.error||"We could not confirm the payment.");
-        notice.textContent="Payment confirmed. Your $10.95 support ticket has been created. Please watch your email for follow-up.";
+        notice.textContent="Payment confirmed. Your $35.00 remote support request has been received. Please watch your email for a technician follow-up.";
         notice.style.background="#edf8f0";notice.style.borderColor="#b9dfc3";notice.style.color="#245b35";
       }catch(error){
         notice.textContent=(error.message||"We could not confirm the payment.")+" If PayPal shows that you were charged, please contact DeviceTechAssist before paying again.";
@@ -511,7 +507,7 @@ main{max-width:980px;margin:34px auto 48px}
       location.assign(data.approval_url);
     }catch(error){
       supportStatus.textContent=error.message||"Unable to start checkout. Please try again.";
-      supportSubmit.disabled=false;supportSubmit.textContent="Continue to PayPal · $10.95";
+      supportSubmit.disabled=false;supportSubmit.textContent="Continue to PayPal · $35.00";
     }
   });
   const form=document.getElementById("doChatForm"), input=document.getElementById("doChatInput");
@@ -533,7 +529,7 @@ main{max-width:980px;margin:34px auto 48px}
       const response=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY,"Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({messages:conversation.slice(-12)})});
       const data=await response.json().catch(()=>({}));
       if(!response.ok||!data.success||typeof data.reply!=="string")throw new Error(data.error||data.message||"Support service error ("+response.status+").");
-      typing.remove();conversation.push({role:"assistant",content:data.reply});addMessage("assistant",data.reply);if(/human technician|technician support|escalat|specialist|hands-on repair|unable to resolve/i.test(data.reply)){supportPrompt.style.display="block";}
+      typing.remove();conversation.push({role:"assistant",content:data.reply});addMessage("assistant",data.reply);if(/human technician|technician support|remote support|remote assistance|escalat|specialist|hands-on repair|unable to resolve/i.test(data.reply)){supportPrompt.style.display="block";}
     }catch(error){
       typing.remove();addMessage("assistant","I'm having trouble connecting to the support service right now. Please try again in a moment.",true);
       console.error("DeviceTechAssist chat error:",error);conversation.pop();input.value=message;
