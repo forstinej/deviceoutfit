@@ -358,7 +358,10 @@ main{max-width:980px;margin:34px auto 48px}
 #paymentReturnNotice{display:none;margin:0 auto 16px;max-width:760px;padding:13px 16px;border-radius:9px;background:#edf8f0;border:1px solid #b9dfc3;color:#245b35;font-size:14px}
 @media(max-width:600px){#supportCheckoutForm{grid-template-columns:1fr}#supportCheckoutForm .support-wide{grid-column:auto}#supportCheckoutForm button{grid-column:auto}}
 
-</style>
+
+    /* DeviceOutfit consistent page width */
+    main { width: min(calc(100% - 32px), 960px); max-width: 960px; margin-left: auto; margin-right: auto; box-sizing: border-box; }
+  </style>
 </head>
 
 <body>
