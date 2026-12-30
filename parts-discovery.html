@@ -429,9 +429,9 @@ main{max-width:980px;margin:34px auto 48px}
               </select>
             </label>
             <label class="support-wide">Describe the problem<textarea name="issue" minlength="5" maxlength="5000" required placeholder="Describe what is happening and what you have already tried."></textarea></label>
-            <button type="submit" id="supportCheckoutSubmit">Continue to Secure Payment · $10.95</button>
+            <button type="submit" id="supportCheckoutSubmit">Continue to PayPal · $10.95</button>
           </form>
-          <p id="supportCheckoutStatus" role="status">You will be redirected to Stripe's secure checkout. Your ticket is created only after payment is verified.</p>
+          <p id="supportCheckoutStatus" role="status">You will be redirected to PayPal's secure checkout. Your ticket is created only after payment is confirmed.</p>
         </section>
       </div>
     </section>
@@ -458,7 +458,8 @@ main{max-width:980px;margin:34px auto 48px}
 <script>
 (() => {
   const ENDPOINT = "https://mifsfxgpwxrctadrjssw.supabase.co/functions/v1/ai-support";
-  const CHECKOUT_ENDPOINT = "https://mifsfxgpwxrctadrjssw.supabase.co/functions/v1/create-support-checkout";
+  const CHECKOUT_ENDPOINT = "https://mifsfxgpwxrctadrjssw.supabase.co/functions/v1/create-paypal-support-order";
+  const CAPTURE_ENDPOINT = "https://mifsfxgpwxrctadrjssw.supabase.co/functions/v1/capture-paypal-support-order";
   const supportPrompt=document.getElementById("humanSupportPrompt");
   const supportPanel=document.getElementById("supportCheckoutPanel");
   const supportForm=document.getElementById("supportCheckoutForm");
@@ -468,14 +469,27 @@ main{max-width:980px;margin:34px auto 48px}
     supportPanel.style.display="block";
     supportPanel.scrollIntoView({behavior:"smooth",block:"center"});
   });
-  const paymentState=new URLSearchParams(location.search).get("support_payment");
-  if(paymentState==="success"){
+  const paymentState=new URLSearchParams(location.search).get("paypal");
+  const paypalOrderId=new URLSearchParams(location.search).get("token");
+  if(paymentState==="success" && paypalOrderId){
     const notice=document.createElement("div");notice.id="paymentReturnNotice";
-    notice.textContent="Payment submitted. Stripe is verifying it and your support ticket will be created after confirmation. Keep an eye on your email.";
+    notice.textContent="PayPal approved your payment. Confirming it and creating your support ticket…";
     notice.style.display="block";document.querySelector(".ad-panel")?.prepend(notice);
+    (async()=>{
+      try{
+        const response=await fetch(CAPTURE_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY,"Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({orderID:paypalOrderId})});
+        const data=await response.json().catch(()=>({}));
+        if(!response.ok||!data.success)throw new Error(data.error||"We could not confirm the payment.");
+        notice.textContent="Payment confirmed. Your $10.95 support ticket has been created. Please watch your email for follow-up.";
+        notice.style.background="#edf8f0";notice.style.borderColor="#b9dfc3";notice.style.color="#245b35";
+      }catch(error){
+        notice.textContent=(error.message||"We could not confirm the payment.")+" If PayPal shows that you were charged, please contact DeviceTechAssist before paying again.";
+        notice.style.background="#fff7ed";notice.style.borderColor="#f2d0a7";notice.style.color="#7c4618";
+      }
+    })();
   }else if(paymentState==="cancelled"){
     const notice=document.createElement("div");notice.id="paymentReturnNotice";
-    notice.textContent="Checkout was cancelled. No payment was completed and no support ticket was created.";
+    notice.textContent="Checkout was cancelled. No support ticket was created.";
     notice.style.display="block";document.querySelector(".ad-panel")?.prepend(notice);
   }
   supportForm?.addEventListener("submit",async event=>{
@@ -484,15 +498,15 @@ main{max-width:980px;margin:34px auto 48px}
     const fields=new FormData(supportForm);
     const payload=Object.fromEntries(fields.entries());
     supportSubmit.disabled=true;supportSubmit.textContent="Opening secure checkout…";
-    supportStatus.textContent="Preparing your secure Stripe checkout.";
+    supportStatus.textContent="Preparing your secure PayPal checkout.";
     try{
       const response=await fetch(CHECKOUT_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY,"Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify(payload)});
       const data=await response.json().catch(()=>({}));
-      if(!response.ok||!data.success||!data.checkout_url)throw new Error(data.error||"Unable to start checkout.");
-      location.assign(data.checkout_url);
+      if(!response.ok||!data.success||!data.approval_url)throw new Error(data.error||"Unable to start checkout.");
+      location.assign(data.approval_url);
     }catch(error){
       supportStatus.textContent=error.message||"Unable to start checkout. Please try again.";
-      supportSubmit.disabled=false;supportSubmit.textContent="Continue to Secure Payment · $10.95";
+      supportSubmit.disabled=false;supportSubmit.textContent="Continue to PayPal · $10.95";
     }
   });
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_0NjzhTqPIRHbKU4r_laTZQ_kCKYt1Mz";
