@@ -411,7 +411,12 @@ header.banner-header nav.site-nav .nav-soon{cursor:default}
     /* Center the banner itself; override the earlier banner-header margin reset. */
     body > header.banner-header { width:min(calc(100% - 24px),1000px) !important; max-width:1000px !important; margin:0 auto !important; position:relative; }
 
-  </style>
+  
+
+    /* Semantic page heading; retain the existing hero heading appearance. */
+    .hero h1 { font-size:36px; margin:0 0 14px; color:#123d68; position:relative; z-index:1; }
+    @media (max-width:600px) { .hero h1 { font-size:28px; } }
+</style>
 </head>
 
 <body>
@@ -431,7 +436,7 @@ header.banner-header nav.site-nav .nav-soon{cursor:default}
 </header>
 
 <section class="hero">
-  <h2>Monitor Cable and Adapter Finder</h2>
+  <h1>Monitor Cable and Adapter Finder</h1>
   <p>Find compatible HDMI, DisplayPort, USB-C, VGA, and DVI cables or adapters to connect your computer to your monitor.</p>
 </section>
 
