@@ -327,7 +327,12 @@ header.banner-header nav.site-nav .nav-soon{cursor:default}
       position: relative;
     }
 
-  </style>
+  
+
+    /* Semantic page heading; retain the existing hero heading appearance. */
+    .hero h1 { font-size:36px; margin:0 0 14px; color:#123d68; position:relative; z-index:1; }
+    @media (max-width:600px) { .hero h1 { font-size:28px; } }
+</style>
 </head>
 
 <body>
@@ -347,7 +352,7 @@ header.banner-header nav.site-nav .nav-soon{cursor:default}
 </header>
 
 <section class="hero">
-  <h2>Tablet Battery Finder</h2>
+  <h1>Tablet Battery Finder</h1>
   <p>Find compatible replacement batteries for your tablet. Search for iPad, Samsung Galaxy Tab, Amazon Fire, Microsoft Surface and other tablet batteries using your exact device model.</p>
 </section>
 
