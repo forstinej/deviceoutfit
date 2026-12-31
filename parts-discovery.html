@@ -394,7 +394,12 @@ main{max-width:980px;margin:34px auto 48px}
       position: relative;
     }
 
-  </style>
+  
+
+    /* Semantic page heading; retain the existing hero heading appearance. */
+    .hero h1 { font-size:36px; margin:0 0 14px; color:#123d68; position:relative; z-index:1; }
+    @media (max-width:600px) { .hero h1 { font-size:28px; } }
+</style>
 </head>
 
 <body>
@@ -414,7 +419,7 @@ main{max-width:980px;margin:34px auto 48px}
 </header>
 
   <section class="hero">
-    <h2>Parts Discovery Assistance</h2>
+    <h1>Parts Discovery Assistance</h1>
     <p>Need help with a device? Connect with DeviceTechAssist for technical support.</p>
   </section>
 
@@ -470,6 +475,25 @@ main{max-width:980px;margin:34px auto 48px}
           <p id="supportCheckoutStatus" role="status">You will be redirected to PayPal's secure checkout. Your remote support request is submitted only after payment is confirmed.</p>
         </section>
       </div>
+    </section>
+  
+
+    <section class="assistance-information" aria-labelledby="assistance-process-heading" style="max-width:900px;margin:34px auto 10px;line-height:1.7;color:#405b76;">
+      <h2 id="assistance-process-heading">How Parts Discovery Assistance Works</h2>
+      <p>Start by describing the device and the problem or replacement part you are trying to identify. Include the manufacturer, full model name or model number, and any part number printed on the original component when available. The more precise the information, the easier it is to narrow the research.</p>
+      <h3>Information to have ready</h3>
+      <ul>
+        <li>Device type and manufacturer.</li>
+        <li>Exact model number, including letters and suffixes.</li>
+        <li>Original component part number, if it can be read safely.</li>
+        <li>A clear description of the symptoms or the part you need.</li>
+        <li>Relevant error messages or connector details.</li>
+      </ul>
+      <h3>What the assistant can and cannot confirm</h3>
+      <p>The chat assistant can help organize the information, explain common troubleshooting checks, and suggest what specifications to compare. It cannot physically inspect a device, test a component, guarantee that a marketplace listing is compatible, or perform a repair. Always compare a proposed part with the device manufacturer's documentation and the original component before ordering.</p>
+      <h3>When a technician is needed</h3>
+      <p>Stop and seek qualified hands-on assistance if a device has a swollen or damaged battery, liquid damage, exposed wiring, unusual heat, smoke, or a burning smell. Do not puncture, bend, or force a battery or connector. For other problems that require physical inspection or repair, a technician may be needed.</p>
+      <p>DeviceOutfit provides research tools and educational information. Any troubleshooting suggestion is a starting point, not a diagnosis or a promise that a repair will resolve the issue.</p>
     </section>
   </main>
 
