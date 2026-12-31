@@ -443,6 +443,15 @@ header.banner-header nav.site-nav .nav-soon{cursor:default}
       box-sizing: border-box;
     }
 
+  
+    /* Center the banner itself; override the earlier banner-header margin reset. */
+    body > header.banner-header {
+      width: min(calc(100% - 24px), 1000px) !important;
+      max-width: 1000px !important;
+      margin: 0 auto !important;
+      position: relative;
+    }
+
   </style>
 </head>
 
