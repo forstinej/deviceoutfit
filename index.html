@@ -452,7 +452,12 @@ header.banner-header nav.site-nav .nav-soon{cursor:default}
       position: relative;
     }
 
-  </style>
+  
+
+    /* Semantic page heading; retain the existing hero heading appearance. */
+    .hero h1 { font-size:36px; margin:0 0 14px; color:#123d68; position:relative; z-index:1; }
+    @media (max-width:600px) { .hero h1 { font-size:28px; } }
+</style>
 </head>
 
 <body>
@@ -474,7 +479,7 @@ header.banner-header nav.site-nav .nav-soon{cursor:default}
 
 
 <section class="hero">
-  <h2>Identify the Right Replacement Part Before You Buy</h2>
+  <h1>Identify the Right Replacement Part Before You Buy</h1>
   <p>Practical identification steps, compatibility checks, and repair-informed resources for phones, tablets, laptops, and desktop computers.</p>
 </section>
 
